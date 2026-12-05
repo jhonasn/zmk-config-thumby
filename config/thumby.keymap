@@ -14,9 +14,9 @@
         tap-dance-term-ms = <300>;
 
         // Tap bindings, logical order N M O R D E S I A
-        tap-bindings = <&kp N &kp M &kp O &kp R &kp D &kp E &kp S &kp I &kp A>;
+        tap-bindings = <&kp N>, <&kp M>, <&kp O>, <&kp R>, <&kp D>, <&kp E>, <&kp S>, <&kp I>, <&kp A>;
         // Hold bindings, same order: 1 2 3 4 5 6 7 8 9
-        hold-bindings = <&kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9>;
+        hold-bindings = <&kp N1>, <&kp N2>, <&kp N3>, <&kp N4>, <&kp N5>, <&kp N6>, <&kp N7>, <&kp N8>, <&kp N9>;
 
         // N
         swipe_n_r  { swipe = <1 5>;     bindings = <&kp LS(N7)>; }; // &
@@ -35,7 +35,7 @@
         swipe_o_d { swipe = <2 15>; bindings = <&uc 0xF4>; }; // ô
         swipe_o_e { swipe = <2 10>; bindings = <&uc 0xF3>; }; // ó
         // R
-        swipe_r_n { swipe = <5 1>;  bindings = <&kp LS(N5)>; }; // % <- this was line 39 PCT
+        swipe_r_n { swipe = <5 1>;  bindings = <&kp LS(N5)>; }; // %
         swipe_r_s { swipe = <5 4>;  bindings = <&kp SPACE>; };
         swipe_r_i { swipe = <5 12>; bindings = <&kp LS(MINUS)>; }; // _
         // D - system
