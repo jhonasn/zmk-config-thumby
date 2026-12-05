@@ -18,47 +18,46 @@
         // Hold bindings, same order: 1 2 3 4 5 6 7 8 9
         hold-bindings = <&kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9>;
 
-        // --- Full ThumbKey table from last message, same as before ---
         // N
-        swipe_n_r  { swipe = <1 5>;     bindings = <&kp AMPS>; };
-        swipe_n_m  { swipe = <1 3>;     bindings = <&kp EQUAL>; };
+        swipe_n_r  { swipe = <1 5>;     bindings = <&kp LS(N7)>; }; // &
+        swipe_n_m  { swipe = <1 3>;     bindings = <&kp EQUAL>; }; // =
         swipe_n_d  { swipe = <1 15>;    bindings = <&kp V>; };
-        swipe_n_rs { swipe = <1 5 4>;   bindings = <&kp LBKT>; };
-        swipe_n_mo { swipe = <1 3 2>;   bindings = <&kp LBRC>; };
-        swipe_n_da { swipe = <1 15 8>;  bindings = <&kp LPAR>; };
+        swipe_n_rs { swipe = <1 5 4>;   bindings = <&kp LBKT>; }; // [
+        swipe_n_mo { swipe = <1 3 2>;   bindings = <&kp LS(LBKT)>; }; // {
+        swipe_n_da { swipe = <1 15 8>;  bindings = <&kp LS(N9)>; }; // (
         // M
-        swipe_m_n { swipe = <3 1>;  bindings = <&kp EXCL>; };
-        swipe_m_o { swipe = <3 2>;  bindings = <&kp QMARK>; };
-        swipe_m_r { swipe = <3 5>;  bindings = <&kp FSLH>; };
-        swipe_m_e { swipe = <3 10>; bindings = <&kp SQT>; };
+        swipe_m_n { swipe = <3 1>;  bindings = <&kp LS(N1)>; }; // !
+        swipe_m_o { swipe = <3 2>;  bindings = <&kp LS(FSLH)>; }; // ?
+        swipe_m_r { swipe = <3 5>;  bindings = <&kp FSLH>; }; // /
+        swipe_m_e { swipe = <3 10>; bindings = <&kp SQT>; }; // '
         // O
         swipe_o_r { swipe = <2 5>;  bindings = <&kp MINUS>; };
-        swipe_o_d { swipe = <2 15>; bindings = <&uc 0xF4>; };
-        swipe_o_e { swipe = <2 10>; bindings = <&uc 0xF3>; };
+        swipe_o_d { swipe = <2 15>; bindings = <&uc 0xF4>; }; // ô
+        swipe_o_e { swipe = <2 10>; bindings = <&uc 0xF3>; }; // ó
         // R
-        swipe_r_n { swipe = <5 1>;  bindings = <&kp PCT>; };
+        swipe_r_n { swipe = <5 1>;  bindings = <&kp LS(N5)>; }; // % <- this was line 39 PCT
         swipe_r_s { swipe = <5 4>;  bindings = <&kp SPACE>; };
-        swipe_r_i { swipe = <5 12>; bindings = <&kp UNDS>; };
+        swipe_r_i { swipe = <5 12>; bindings = <&kp LS(MINUS)>; }; // _
         // D - system
         swipe_d_m { swipe = <15 3>; bindings = <&bootloader>; };
         // E
-        swipe_e_o { swipe = <10 2>; bindings = <&uc 0xE9>; };
-        swipe_e_a { swipe = <10 8>; bindings = <&uc 0xEA>; };
+        swipe_e_o { swipe = <10 2>; bindings = <&uc 0xE9>; }; // é
+        swipe_e_a { swipe = <10 8>; bindings = <&uc 0xEA>; }; // ê
         // S
-        swipe_s_r { swipe = <4 5>;  bindings = <&kp SEMI>; };
-        swipe_s_i { swipe = <4 12>; bindings = <&kp COLON>; };
-        swipe_s_n { swipe = <4 1>;  bindings = <&kp RBRC>; };
-        swipe_s_a { swipe = <4 8>;  bindings = <&kp RPAR>; };
-        swipe_s_d { swipe = <4 15>; bindings = <&kp RBKT>; };
+        swipe_s_r { swipe = <4 5>;  bindings = <&kp SEMI>; }; // ;
+        swipe_s_i { swipe = <4 12>; bindings = <&kp LS(SEMI)>; }; // :
+        swipe_s_n { swipe = <4 1>;  bindings = <&kp LS(RBKT)>; }; // }
+        swipe_s_a { swipe = <4 8>;  bindings = <&kp LS(N0)>; }; // )
+        swipe_s_d { swipe = <4 15>; bindings = <&kp RBKT>; }; // ]
         // I
         swipe_i_s { swipe = <12 4>; bindings = <&kp COMMA>; };
         swipe_i_a { swipe = <12 8>; bindings = <&kp DOT>; };
         // A
-        swipe_a_i { swipe = <8 12>; bindings = <&uc 0xFA>; };
-        swipe_a_d { swipe = <8 15>; bindings = <&uc 0xE3>; };
-        swipe_a_s { swipe = <8 4>;  bindings = <&uc 0xE2>; };
-        swipe_a_e { swipe = <8 10>; bindings = <&uc 0xE1>; };
-        swipe_a_o { swipe = <8 2>;  bindings = <&uc 0xE0>; };
+        swipe_a_i { swipe = <8 12>; bindings = <&uc 0xFA>; }; // ú
+        swipe_a_d { swipe = <8 15>; bindings = <&uc 0xE3>; }; // ã
+        swipe_a_s { swipe = <8 4>;  bindings = <&uc 0xE2>; }; // â
+        swipe_a_e { swipe = <8 10>; bindings = <&uc 0xE1>; }; // á
+        swipe_a_o { swipe = <8 2>;  bindings = <&uc 0xE0>; }; // à
         // System
         swipe_m_i_m { swipe = <3 12 3>; bindings = <&tog 2>; };
         swipe_o_o   { swipe = <2 2>;    bindings = <&tog 1>; };
@@ -70,8 +69,6 @@
         default_layer {
             bindings = < &swipe &swipe &swipe &swipe >;
         };
-        // Layer 1 = NUM, Layer 2 = SHIFT - used by engine to pick shift/num binding
-        // They are empty layers, they only change what the swipe engine outputs.
         num_layer { bindings = < &swipe &swipe &swipe &swipe >; };
         shift_layer { bindings = < &swipe &swipe &swipe &swipe >; };
     };
