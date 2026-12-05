@@ -32,8 +32,8 @@
         swipe_m_e { swipe = <3 10>; bindings = <&kp SQT>; }; // '
         // O
         swipe_o_r { swipe = <2 5>;  bindings = <&kp MINUS>; };
-        swipe_o_d { swipe = <2 15>; bindings = <&uc 0xF4>; }; // ô
-        swipe_o_e { swipe = <2 10>; bindings = <&uc 0xF3>; }; // ó
+        swipe_o_d { swipe = <2 15>; bindings = <&kp O>; }; // ô
+        swipe_o_e { swipe = <2 10>; bindings = <&kp O>; }; // ó
         // R
         swipe_r_n { swipe = <5 1>;  bindings = <&kp LS(N5)>; }; // %
         swipe_r_s { swipe = <5 4>;  bindings = <&kp SPACE>; };
@@ -41,8 +41,8 @@
         // D - system
         swipe_d_m { swipe = <15 3>; bindings = <&bootloader>; };
         // E
-        swipe_e_o { swipe = <10 2>; bindings = <&uc 0xE9>; }; // é
-        swipe_e_a { swipe = <10 8>; bindings = <&uc 0xEA>; }; // ê
+        swipe_e_o { swipe = <10 2>; bindings = <&kp E>; }; // é
+        swipe_e_a { swipe = <10 8>; bindings = <&kp E>; }; // ê
         // S
         swipe_s_r { swipe = <4 5>;  bindings = <&kp SEMI>; }; // ;
         swipe_s_i { swipe = <4 12>; bindings = <&kp LS(SEMI)>; }; // :
@@ -53,11 +53,11 @@
         swipe_i_s { swipe = <12 4>; bindings = <&kp COMMA>; };
         swipe_i_a { swipe = <12 8>; bindings = <&kp DOT>; };
         // A
-        swipe_a_i { swipe = <8 12>; bindings = <&uc 0xFA>; }; // ú
-        swipe_a_d { swipe = <8 15>; bindings = <&uc 0xE3>; }; // ã
-        swipe_a_s { swipe = <8 4>;  bindings = <&uc 0xE2>; }; // â
-        swipe_a_e { swipe = <8 10>; bindings = <&uc 0xE1>; }; // á
-        swipe_a_o { swipe = <8 2>;  bindings = <&uc 0xE0>; }; // à
+        swipe_a_i { swipe = <8 12>; bindings = <&kp U>; }; // ú
+        swipe_a_d { swipe = <8 15>; bindings = <&kp A>; }; // ã
+        swipe_a_s { swipe = <8 4>;  bindings = <&kp A>; }; // â
+        swipe_a_e { swipe = <8 10>; bindings = <&kp A>; }; // á
+        swipe_a_o { swipe = <8 2>;  bindings = <&kp A>; }; // à
         // System
         swipe_m_i_m { swipe = <3 12 3>; bindings = <&tog 2>; };
         swipe_o_o   { swipe = <2 2>;    bindings = <&tog 1>; };
