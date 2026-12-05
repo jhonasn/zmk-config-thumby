@@ -4,8 +4,6 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: urob
       url-base: https://github.com/urob
-    - name: thumby
-      url-base: https://github.com/jhonasn
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -15,8 +13,7 @@ manifest:
       remote: urob
       revision: v0.3
     - name: thumby-swipe
-      remote: thumby
-      repo: zmk-config-thumby
+      url: https://github.com/jhonasn/zmk-config-thumby
       revision: main
       path: modules/thumby-swipe
   self:
