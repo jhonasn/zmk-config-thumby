@@ -5,7 +5,7 @@ manifest:
     - name: urob
       url-base: https://github.com/urob
     - name: thumby
-      url-base: https://github.com/YOURUSER
+      url-base: https://github.com/jhonasn
   projects:
     - name: zmk
       remote: zmkfirmware
