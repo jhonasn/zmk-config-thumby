@@ -1,6 +1,6 @@
 description: Swipe engine for 4-key Thumby
 compatible: "zmk,behavior-swipe"
-include: [behavior.yaml]
+include: [behaviors/behavior.yaml]
 properties:
   swipe-interval-ms:
     type: int

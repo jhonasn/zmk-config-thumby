@@ -12,9 +12,5 @@ manifest:
     - name: zmk-unicode
       remote: urob
       revision: v0.3
-    - name: thumby-swipe
-      url: https://github.com/jhonasn/zmk-config-thumby
-      revision: main
-      path: modules/thumby-swipe
   self:
     path: config
