@@ -2,6 +2,3 @@ name: thumby-swipe
 build:
   cmake: .
   kconfig: Kconfig
-dts:
-  bindings:
-    - dts/bindings/behaviors
