@@ -1,0 +1,4 @@
+name: thumby
+build:
+  cmake: .
+  kconfig: Kconfig

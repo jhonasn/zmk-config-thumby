@@ -1,0 +1,22 @@
+description: Swipe engine for 4-key Thumby
+compatible: "zmk,behavior-swipe"
+include: [behavior.yaml]
+properties:
+  swipe-interval-ms:
+    type: int
+    default: 300
+  tapping-term-ms:
+    type: int
+    default: 250
+  tap-dance-term-ms:
+    type: int
+    default: 300
+  tap-bindings:
+    type: phandle-array
+    required: true
+    # 9 bindings, in logical order: N M O R D E S I A
+    # e.g. <&kp N>, <&kp M>, <&kp O>, ...
+  hold-bindings:
+    type: phandle-array
+    required: true
+    # 9 bindings, same order: N=1, M=2, O=3, R=4, D=5, E=6, S=7, I=8, A=9

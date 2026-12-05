@@ -1,68 +1,78 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
 #include <behaviors/unicode.dtsi>
 
-&uc {
-    default-mode = <UC_MODE_LINUX>;
-};
+&uc { default-mode = <UC_MODE_LINUX>; };
 
 / {
-    behaviors {
-        ht: ht {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <250>;
-            bindings = <&kp>, <&kp>;
-        };
-    };
+    swipe: swipe {
+        compatible = "zmk,behavior-swipe";
+        #binding-cells = <0>;
+        swipe-interval-ms = <300>;
+        tapping-term-ms = <250>;
+        tap-dance-term-ms = <300>;
 
-    combos {
-        compatible = "zmk,combos";
+        // Tap bindings, logical order N M O R D E S I A
+        tap-bindings = <&kp N>, <&kp M>, <&kp O>, <&kp R>, <&kp D>, <&kp E>, <&kp S>, <&kp I>, <&kp A>;
+        // Hold bindings, same order: 1 2 3 4 5 6 7 8 9
+        hold-bindings = <&kp N1>, <&kp N2>, <&kp N3>, <&kp N4>, <&kp N5>, <&kp N6>, <&kp N7>, <&kp N8>, <&kp N9>;
 
-        combo_1 {
-            key-positions = <0 1>;
-            bindings = <&kp M>;
-        };
-
-        combo_2 {
-            key-positions = <2 3>;
-            bindings = <&kp I>;
-        };
-
-        combo_3 {
-            key-positions = <0 2>;
-            bindings = <&kp R>;
-        };
-
-        combo_4 {
-            key-positions = <1 3>;
-            bindings = <&kp E>;
-        };
-
-        combo_5 {
-            key-positions = <0 1 2 3>;
-            bindings = <&kp D>;
-        };
+        // --- Full ThumbKey table from last message, same as before ---
+        // N
+        swipe_n_r  { swipe = <1 5>;     bindings = <&kp AMPS>; };
+        swipe_n_m  { swipe = <1 3>;     bindings = <&kp EQUAL>; };
+        swipe_n_d  { swipe = <1 15>;    bindings = <&kp V>; };
+        swipe_n_rs { swipe = <1 5 4>;   bindings = <&kp LBKT>; };
+        swipe_n_mo { swipe = <1 3 2>;   bindings = <&kp LBRC>; };
+        swipe_n_da { swipe = <1 15 8>;  bindings = <&kp LPAR>; };
+        // M
+        swipe_m_n { swipe = <3 1>;  bindings = <&kp EXCL>; };
+        swipe_m_o { swipe = <3 2>;  bindings = <&kp QMARK>; };
+        swipe_m_r { swipe = <3 5>;  bindings = <&kp FSLH>; };
+        swipe_m_e { swipe = <3 10>; bindings = <&kp SQT>; };
+        // O
+        swipe_o_r { swipe = <2 5>;  bindings = <&kp MINUS>; };
+        swipe_o_d { swipe = <2 15>; bindings = <&uc 0xF4>; };
+        swipe_o_e { swipe = <2 10>; bindings = <&uc 0xF3>; };
+        // R
+        swipe_r_n { swipe = <5 1>;  bindings = <&kp PCT>; };
+        swipe_r_s { swipe = <5 4>;  bindings = <&kp SPACE>; };
+        swipe_r_i { swipe = <5 12>; bindings = <&kp UNDS>; };
+        // D - system
+        swipe_d_m { swipe = <15 3>; bindings = <&bootloader>; };
+        // E
+        swipe_e_o { swipe = <10 2>; bindings = <&uc 0xE9>; };
+        swipe_e_a { swipe = <10 8>; bindings = <&uc 0xEA>; };
+        // S
+        swipe_s_r { swipe = <4 5>;  bindings = <&kp SEMI>; };
+        swipe_s_i { swipe = <4 12>; bindings = <&kp COLON>; };
+        swipe_s_n { swipe = <4 1>;  bindings = <&kp RBRC>; };
+        swipe_s_a { swipe = <4 8>;  bindings = <&kp RPAR>; };
+        swipe_s_d { swipe = <4 15>; bindings = <&kp RBKT>; };
+        // I
+        swipe_i_s { swipe = <12 4>; bindings = <&kp COMMA>; };
+        swipe_i_a { swipe = <12 8>; bindings = <&kp DOT>; };
+        // A
+        swipe_a_i { swipe = <8 12>; bindings = <&uc 0xFA>; };
+        swipe_a_d { swipe = <8 15>; bindings = <&uc 0xE3>; };
+        swipe_a_s { swipe = <8 4>;  bindings = <&uc 0xE2>; };
+        swipe_a_e { swipe = <8 10>; bindings = <&uc 0xE1>; };
+        swipe_a_o { swipe = <8 2>;  bindings = <&uc 0xE0>; };
+        // System
+        swipe_m_i_m { swipe = <3 12 3>; bindings = <&tog 2>; };
+        swipe_o_o   { swipe = <2 2>;    bindings = <&tog 1>; };
+        swipe_d_d   { swipe = <15 15>;  bindings = <&kp N0>; }; // double-tap D = 0
     };
 
     keymap {
         compatible = "zmk,keymap";
-
         default_layer {
-            display-name = "Base";
-            // | HT 1 N | HT 3 O | HT 7 S | HT 9 A |
-            bindings = <
-                &ht N1 N  &ht N3 O  &ht N7 S  &ht N9 A
-            >;
+            bindings = < &swipe &swipe &swipe &swipe >;
         };
-
-        extra_1 {
-            status = "reserved";
-        };
-
-        extra_2 {
-            status = "reserved";
-        };
+        // Layer 1 = NUM, Layer 2 = SHIFT - used by engine to pick shift/num binding
+        // They are empty layers, they only change what the swipe engine outputs.
+        num_layer { bindings = < &swipe &swipe &swipe &swipe >; };
+        shift_layer { bindings = < &swipe &swipe &swipe &swipe >; };
     };
 };
