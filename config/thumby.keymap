@@ -14,9 +14,9 @@
         tap-dance-term-ms = <300>;
 
         // Tap bindings, logical order N M O R D E S I A
-        tap-bindings = <&kp N>, <&kp M>, <&kp O>, <&kp R>, <&kp D>, <&kp E>, <&kp S>, <&kp I>, <&kp A>;
+        tap-bindings = <&kp N &kp M &kp O &kp R &kp D &kp E &kp S &kp I &kp A>;
         // Hold bindings, same order: 1 2 3 4 5 6 7 8 9
-        hold-bindings = <&kp N1>, <&kp N2>, <&kp N3>, <&kp N4>, <&kp N5>, <&kp N6>, <&kp N7>, <&kp N8>, <&kp N9>;
+        hold-bindings = <&kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9>;
 
         // --- Full ThumbKey table from last message, same as before ---
         // N
