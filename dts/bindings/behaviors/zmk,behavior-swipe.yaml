@@ -14,9 +14,11 @@ properties:
   tap-bindings:
     type: phandle-array
     required: true
+    specifier-space: binding
   hold-bindings:
     type: phandle-array
     required: true
+    specifier-space: binding
 child-binding:
   properties:
     swipe:
@@ -25,3 +27,4 @@ child-binding:
     bindings:
       type: phandle-array
       required: true
+      specifier-space: binding
