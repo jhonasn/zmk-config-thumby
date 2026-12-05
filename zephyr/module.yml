@@ -1,4 +1,4 @@
-name: thumby
+name: thumby-swipe
 build:
   cmake: .
   kconfig: Kconfig

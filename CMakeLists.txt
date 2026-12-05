@@ -1,5 +1,4 @@
-# This is the module CMakeLists for zmk-config-thumby.
-# If the shield is selected, compile our custom behavior into the app.
-if(CONFIG_ZMK_BEHAVIOR_SWIPE)
+if(CONFIG_ZMK_BEHAVIOR_SWIPE AND NOT THUMBY_SWIPE_ADDED)
+  set(THUMBY_SWIPE_ADDED TRUE CACHE BOOL "thumby swipe added" FORCE)
   target_sources(app PRIVATE src/swipe.c)
 endif()
