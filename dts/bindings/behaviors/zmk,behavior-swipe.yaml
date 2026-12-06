@@ -1,30 +1,41 @@
-description: Swipe engine for 4-key Thumby
+description: Thumby rolling chord gesture behavior
 compatible: "zmk,behavior-swipe"
 include: zero_param.yaml
+
 properties:
+  sequence-gap-ms:
+    type: int
+    default: 50
+
+  transition-debounce-ms:
+    type: int
+    default: 5
+
   swipe-interval-ms:
     type: int
-    default: 300
-  tapping-term-ms:
-    type: int
-    default: 250
-  tap-dance-term-ms:
-    type: int
-    default: 300
-  tap-bindings:
-    type: phandle-array
-    required: true
-    specifier-space: binding
-  hold-bindings:
-    type: phandle-array
-    required: true
-    specifier-space: binding
+    default: 50
+
 child-binding:
   properties:
-    swipe:
+    path:
       type: array
       required: true
-    bindings:
+
+    path-len:
+      type: int
+      required: true
+
+    base:
+      type: phandle-array
+      required: true
+      specifier-space: binding
+
+    shifted:
+      type: phandle-array
+      required: true
+      specifier-space: binding
+
+    numeric:
       type: phandle-array
       required: true
       specifier-space: binding

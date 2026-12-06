@@ -9,67 +9,117 @@
     swipe: swipe {
         compatible = "zmk,behavior-swipe";
         #binding-cells = <0>;
-        swipe-interval-ms = <300>;
-        tapping-term-ms = <250>;
-        tap-dance-term-ms = <300>;
 
-        // Tap bindings, logical order N M O R D E S I A
-        tap-bindings = <&kp N>, <&kp M>, <&kp O>, <&kp R>, <&kp D>, <&kp E>, <&kp S>, <&kp I>, <&kp A>;
-        // Hold bindings, same order: 1 2 3 4 5 6 7 8 9
-        hold-bindings = <&kp N1>, <&kp N2>, <&kp N3>, <&kp N4>, <&kp N5>, <&kp N6>, <&kp N7>, <&kp N8>, <&kp N9>;
+        transition-debounce-ms = <5>;
+        swipe-interval-ms = <50>;
 
-        // N
-        swipe_n_r  { swipe = <1 5>;     bindings = <&kp LS(N7)>; }; // &
-        swipe_n_m  { swipe = <1 3>;     bindings = <&kp EQUAL>; }; // =
-        swipe_n_d  { swipe = <1 15>;    bindings = <&kp V>; };
-        swipe_n_rs { swipe = <1 5 4>;   bindings = <&kp LBKT>; }; // [
-        swipe_n_mo { swipe = <1 3 2>;   bindings = <&kp LS(LBKT)>; }; // {
-        swipe_n_da { swipe = <1 15 8>;  bindings = <&kp LS(N9)>; }; // (
-        // M
-        swipe_m_n { swipe = <3 1>;  bindings = <&kp LS(N1)>; }; // !
-        swipe_m_o { swipe = <3 2>;  bindings = <&kp LS(FSLH)>; }; // ?
-        swipe_m_r { swipe = <3 5>;  bindings = <&kp FSLH>; }; // /
-        swipe_m_e { swipe = <3 10>; bindings = <&kp SQT>; }; // '
-        // O
-        swipe_o_r { swipe = <2 5>;  bindings = <&kp MINUS>; };
-        swipe_o_d { swipe = <2 15>; bindings = <&kp O>; }; // ô
-        swipe_o_e { swipe = <2 10>; bindings = <&kp O>; }; // ó
-        // R
-        swipe_r_n { swipe = <5 1>;  bindings = <&kp LS(N5)>; }; // %
-        swipe_r_s { swipe = <5 4>;  bindings = <&kp SPACE>; };
-        swipe_r_i { swipe = <5 12>; bindings = <&kp LS(MINUS)>; }; // _
-        // D - system
-        swipe_d_m { swipe = <15 3>; bindings = <&bootloader>; };
-        // E
-        swipe_e_o { swipe = <10 2>; bindings = <&kp E>; }; // é
-        swipe_e_a { swipe = <10 8>; bindings = <&kp E>; }; // ê
-        // S
-        swipe_s_r { swipe = <4 5>;  bindings = <&kp SEMI>; }; // ;
-        swipe_s_i { swipe = <4 12>; bindings = <&kp LS(SEMI)>; }; // :
-        swipe_s_n { swipe = <4 1>;  bindings = <&kp LS(RBKT)>; }; // }
-        swipe_s_a { swipe = <4 8>;  bindings = <&kp LS(N0)>; }; // )
-        swipe_s_d { swipe = <4 15>; bindings = <&kp RBKT>; }; // ]
-        // I
-        swipe_i_s { swipe = <12 4>; bindings = <&kp COMMA>; };
-        swipe_i_a { swipe = <12 8>; bindings = <&kp DOT>; };
-        // A
-        swipe_a_i { swipe = <8 12>; bindings = <&kp U>; }; // ú
-        swipe_a_d { swipe = <8 15>; bindings = <&kp A>; }; // ã
-        swipe_a_s { swipe = <8 4>;  bindings = <&kp A>; }; // â
-        swipe_a_e { swipe = <8 10>; bindings = <&kp A>; }; // á
-        swipe_a_o { swipe = <8 2>;  bindings = <&kp A>; }; // à
-        // System
-        swipe_m_i_m { swipe = <3 12 3>; bindings = <&tog 2>; };
-        swipe_o_o   { swipe = <2 2>;    bindings = <&tog 1>; };
-        swipe_d_d   { swipe = <15 15>;  bindings = <&kp N0>; }; // double-tap D = 0
+        // Single positions
+        gesture_n {
+            path = <1 0 0 0>;
+            path-len = <1>;
+            base = <&kp N>;
+            shifted = <&kp LS(N)>;
+            numeric = <&kp N1>;
+        };
+
+        gesture_m {
+            path = <3 0 0 0>;
+            path-len = <1>;
+            base = <&kp M>;
+            shifted = <&kp LS(M)>;
+            numeric = <&kp N2>;
+        };
+
+        gesture_o {
+            path = <2 0 0 0>;
+            path-len = <1>;
+            base = <&kp O>;
+            shifted = <&kp LS(O)>;
+            numeric = <&kp N3>;
+        };
+
+        gesture_r {
+            path = <5 0 0 0>;
+            path-len = <1>;
+            base = <&kp R>;
+            shifted = <&kp LS(R)>;
+            numeric = <&kp N4>;
+        };
+
+        gesture_d {
+            path = <15 0 0 0>;
+            path-len = <1>;
+            base = <&kp D>;
+            shifted = <&kp LS(D)>;
+            numeric = <&kp N5>;
+        };
+
+        gesture_e {
+            path = <10 0 0 0>;
+            path-len = <1>;
+            base = <&kp E>;
+            shifted = <&kp LS(E)>;
+            numeric = <&kp N6>;
+        };
+
+        gesture_s {
+            path = <4 0 0 0>;
+            path-len = <1>;
+            base = <&kp S>;
+            shifted = <&kp LS(S)>;
+            numeric = <&kp N7>;
+        };
+
+        gesture_i {
+            path = <12 0 0 0>;
+            path-len = <1>;
+            base = <&kp I>;
+            shifted = <&kp LS(I)>;
+            numeric = <&kp N8>;
+        };
+
+        gesture_a {
+            path = <8 0 0 0>;
+            path-len = <1>;
+            base = <&kp A>;
+            shifted = <&kp LS(A)>;
+            numeric = <&kp N9>;
+        };
+
+        // N -> D -> A = (
+        gesture_n_d_a {
+            path = <1 15 8 0>;
+            path-len = <3>;
+            base = <&kp LS(N9)>;
+            shifted = <&kp LS(N9)>;
+            numeric = <&kp LS(N9)>;
+        };
+
+        // D -> I = example output K
+        gesture_d_i {
+            path = <15 12 0 0>;
+            path-len = <2>;
+            base = <&kp K>;
+            shifted = <&kp LS(K)>;
+            numeric = <&kp K>;
+        };
     };
-
     keymap {
         compatible = "zmk,keymap";
+
         default_layer {
-            bindings = < &swipe &swipe &swipe &swipe >;
+            display-name = "Base";
+            bindings = <&swipe &swipe &swipe &swipe>;
         };
-        num_layer { bindings = < &swipe &swipe &swipe &swipe >; };
-        shift_layer { bindings = < &swipe &swipe &swipe &swipe >; };
+
+        num_layer {
+            display-name = "Number";
+            bindings = <&swipe &swipe &swipe &swipe>;
+        };
+
+        shift_layer {
+            display-name = "Shift";
+            bindings = <&swipe &swipe &swipe &swipe>;
+        };
     };
 };
