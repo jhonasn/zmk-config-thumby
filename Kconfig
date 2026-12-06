@@ -1,4 +1,4 @@
 config ZMK_BEHAVIOR_SWIPE
-    bool "Thumby swipe engine"
+    bool
     default y
-    depends on SHIELD_THUMBY
+    depends on DT_HAS_ZMK_BEHAVIOR_SWIPE_ENABLED
