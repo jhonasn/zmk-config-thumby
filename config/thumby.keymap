@@ -188,35 +188,32 @@
             numeric = <&kp LS(N9)>;
         };
 
-        /* A -> E */
-        gesture_a_e {
+        /* A gestures  */
+        gesture_a_top {
             path = <A_LOGICAL E_LOGICAL>;
             base = <A_TILDE>;
             shifted = <A_TILDE>;
             numeric = <&none>;
         };
 
-        /* A -> I */
-        gesture_a_i {
+        gesture_a_top_long {
+            path = <A_LOGICAL E_LOGICAL O_LOGICAL>;
+            base = <A_CIRCUMFLEX>;
+            shifted = <A_CIRCUMFLEX>;
+            numeric = <&none>;
+        };
+
+        gesture_a_left {
             path = <A_LOGICAL I_LOGICAL>;
             base = <A_ACUTE>;
             shifted = <A_ACUTE>;
             numeric = <&none>;
         };
 
-        /* A -> D -> N */
-        gesture_a_d_n {
+        gesture_a_top_left_long {
             path = <A_LOGICAL D_LOGICAL N_LOGICAL>;
             base = <A_GRAVE>;
             shifted = <A_GRAVE>;
-            numeric = <&none>;
-        };
-
-        /* A -> E -> O */
-        gesture_a_e_o {
-            path = <A_LOGICAL E_LOGICAL O_LOGICAL>;
-            base = <A_CIRCUMFLEX>;
-            shifted = <A_CIRCUMFLEX>;
             numeric = <&none>;
         };
 
