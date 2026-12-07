@@ -1,0 +1,14 @@
+#define A_TILDE       &uc 0x00E3 0x00C3
+#define A_ACUTE       &uc 0x00E1 0x00C1
+#define A_GRAVE       &uc 0x00E0 0x00C0
+#define A_CIRCUMFLEX  &uc 0x00E2 0x00C2
+
+#define E_ACUTE       &uc 0x00E9 0x00C9
+#define E_CIRCUMFLEX  &uc 0x00EA 0x00CA
+
+#define O_TILDE       &uc 0x00F5 0x00D5
+#define O_ACUTE       &uc 0x00F3 0x00D3
+#define O_CIRCUMFLEX  &uc 0x00F4 0x00D4
+
+#define U_ACUTE       &uc 0x00FA 0x00DA
+#define C_CEDILLA     &uc 0x00E7 0x00C7

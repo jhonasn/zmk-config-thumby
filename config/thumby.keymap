@@ -1,109 +1,233 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/behaviors/thumby.h>
 #include <behaviors/unicode.dtsi>
+#include "thumby-unicode.dtsi"
 
-&uc { default-mode = <UC_MODE_LINUX>; };
+&uc {
+    default-mode = <UC_MODE_LINUX>;
+};
 
 / {
     swipe: swipe {
         compatible = "zmk,behavior-swipe";
         #binding-cells = <0>;
+        hold-timeout-ms = <500>;
+        transition-debounce-ms = <50>;
 
-        transition-debounce-ms = <5>;
-        swipe-interval-ms = <50>;
-
-        // Single positions
         gesture_n {
-            path = <1 0 0 0>;
-            path-len = <1>;
+            path = <N_LOGICAL>;
             base = <&kp N>;
             shifted = <&kp LS(N)>;
             numeric = <&kp N1>;
+            hold = <&kp N1>;
         };
 
         gesture_m {
-            path = <3 0 0 0>;
-            path-len = <1>;
+            path = <M_LOGICAL>;
             base = <&kp M>;
             shifted = <&kp LS(M)>;
             numeric = <&kp N2>;
+            hold = <&kp N2>;
         };
 
         gesture_o {
-            path = <2 0 0 0>;
-            path-len = <1>;
+            path = <O_LOGICAL>;
             base = <&kp O>;
             shifted = <&kp LS(O)>;
             numeric = <&kp N3>;
+            hold = <&kp N3>;
         };
 
         gesture_r {
-            path = <5 0 0 0>;
-            path-len = <1>;
+            path = <R_LOGICAL>;
             base = <&kp R>;
             shifted = <&kp LS(R)>;
             numeric = <&kp N4>;
+            hold = <&kp N4>;
         };
 
         gesture_d {
-            path = <15 0 0 0>;
-            path-len = <1>;
+            path = <D_LOGICAL>;
             base = <&kp D>;
             shifted = <&kp LS(D)>;
             numeric = <&kp N5>;
+            hold = <&kp N5>;
         };
 
         gesture_e {
-            path = <10 0 0 0>;
-            path-len = <1>;
+            path = <E_LOGICAL>;
             base = <&kp E>;
             shifted = <&kp LS(E)>;
             numeric = <&kp N6>;
+            hold = <&kp N6>;
         };
 
         gesture_s {
-            path = <4 0 0 0>;
-            path-len = <1>;
+            path = <S_LOGICAL>;
             base = <&kp S>;
             shifted = <&kp LS(S)>;
             numeric = <&kp N7>;
+            hold = <&kp N7>;
         };
 
         gesture_i {
-            path = <12 0 0 0>;
-            path-len = <1>;
+            path = <I_LOGICAL>;
             base = <&kp I>;
             shifted = <&kp LS(I)>;
             numeric = <&kp N8>;
+            hold = <&kp N8>;
         };
 
         gesture_a {
-            path = <8 0 0 0>;
-            path-len = <1>;
+            path = <A_LOGICAL>;
             base = <&kp A>;
             shifted = <&kp LS(A)>;
             numeric = <&kp N9>;
+            hold = <&kp N9>;
         };
 
-        // N -> D -> A = (
-        gesture_n_d_a {
-            path = <1 15 8 0>;
-            path-len = <3>;
+        /* D gestures  */
+        gesture_d_up {
+            path = <D_LOGICAL M_LOGICAL>;
+            base = <&kp W>;
+            shifted = <&kp LS(W)>;
+            numeric = <&none>;
+        };
+
+        gesture_d_down {
+            path = <D_LOGICAL I_LOGICAL>;
+            base = <&kp K>;
+            shifted = <&kp LS(K)>;
+            numeric = <&kp N0>;
+            hold = <&kp N0>;
+        };
+
+        gesture_d_left {
+            path = <D_LOGICAL R_LOGICAL>;
+            base = <&kp J>;
+            shifted = <&kp LS(J)>;
+            numeric = <&none>;
+        };
+
+        gesture_d_right {
+            path = <D_LOGICAL E_LOGICAL>;
+            base = <&kp B>;
+            shifted = <&kp LS(B)>;
+            numeric = <&none>;
+        };
+
+        gesture_d_top_left {
+            path = <D_LOGICAL N_LOGICAL>;
+            base = <&kp X>;
+            shifted = <&kp LS(X)>;
+            numeric = <&none>;
+        };
+
+        gesture_d_top_right {
+            path = <D_LOGICAL O_LOGICAL>;
+            base = <&kp F>;
+            shifted = <&kp LS(F)>;
+            numeric = <&none>;
+        };
+
+        gesture_d_bottom_left {
+            path = <D_LOGICAL S_LOGICAL>;
+            base = <&kp Z>;
+            shifted = <&kp LS(Z)>;
+            numeric = <&none>;
+        };
+
+        gesture_d_bottom_right {
+            path = <D_LOGICAL A_LOGICAL>;
+            base = <&kp Q>;
+            shifted = <&kp LS(Q)>;
+            numeric = <&none>;
+        };
+
+        /* N gestures */
+        gesture_n_right {
+            path = <N_LOGICAL M_LOGICAL>;
+            base = <&kp EQUAL>;
+            shifted = <&kp PLUS>;
+            numeric = <&kp EQUAL>;
+        };
+
+        gesture_n_right_long {
+            path = <N_LOGICAL M_LOGICAL O_LOGICAL>;
+            base = <&kp LBRC>;
+            shifted = <&kp LBRC>;
+            numeric = <&kp LBRC>;
+        };
+
+        gesture_n_bottom {
+            path = <N_LOGICAL R_LOGICAL>;
+            base = <&kp AMPERSAND>;
+            shifted = <&kp DOLLAR>;
+            numeric = <&kp DOLLAR>;
+        };
+
+        gesture_n_bottom_long {
+            path = <N_LOGICAL R_LOGICAL S_LOGICAL>;
+            base = <&kp LBRC>;
+            shifted = <&kp LBRC>;
+            numeric = <&kp LBRC>;
+        };
+
+        gesture_n_bottom_right {
+            path = <N_LOGICAL D_LOGICAL>;
+            base = <&kp V>;
+            shifted = <&kp LS(V)>;
+            numeric = <&kp LS(DOLLAR)>;
+        };
+
+        gesture_n_bottom_right_long {
+            path = <N_LOGICAL D_LOGICAL A_LOGICAL>;
             base = <&kp LS(N9)>;
             shifted = <&kp LS(N9)>;
             numeric = <&kp LS(N9)>;
         };
 
-        // D -> I = example output K
-        gesture_d_i {
-            path = <15 12 0 0>;
-            path-len = <2>;
-            base = <&kp K>;
-            shifted = <&kp LS(K)>;
-            numeric = <&kp K>;
+        /* A -> E */
+        gesture_a_e {
+            path = <A_LOGICAL E_LOGICAL>;
+            base = <A_TILDE>;
+            shifted = <A_TILDE>;
+            numeric = <&none>;
+        };
+
+        /* A -> I */
+        gesture_a_i {
+            path = <A_LOGICAL I_LOGICAL>;
+            base = <A_ACUTE>;
+            shifted = <A_ACUTE>;
+            numeric = <&none>;
+        };
+
+        /* A -> D -> N */
+        gesture_a_d_n {
+            path = <A_LOGICAL D_LOGICAL N_LOGICAL>;
+            base = <A_GRAVE>;
+            shifted = <A_GRAVE>;
+            numeric = <&none>;
+        };
+
+        /* A -> E -> O */
+        gesture_a_e_o {
+            path = <A_LOGICAL E_LOGICAL O_LOGICAL>;
+            base = <A_CIRCUMFLEX>;
+            shifted = <A_CIRCUMFLEX>;
+            numeric = <&none>;
+        };
+
+        gesture_bootloader {
+            path = <D_LOGICAL O_LOGICAL D_LOGICAL S_LOGICAL D_LOGICAL>;
+            base = <&bootloader>;
+            shifted = <&bootloader>;
+            numeric = <&bootloader>;
         };
     };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -111,6 +235,12 @@
             display-name = "Base";
             bindings = <&swipe &swipe &swipe &swipe>;
         };
+
+        /* for testing: */
+        /* default_layer { */
+        /*     display-name = "Base"; */
+        /*     bindings = < &kp N &kp O &kp S &kp A >; */
+        /* }; */
 
         num_layer {
             display-name = "Number";

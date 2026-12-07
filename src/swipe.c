@@ -17,564 +17,332 @@
 
 LOG_MODULE_REGISTER(thumby_swipe, CONFIG_ZMK_LOG_LEVEL);
 
-#define MAX_PATH 4
-#define NUM_LOGICAL 9
-#define NUM_KEYS 4
+#define NUM_PHYSICAL_KEYS 4
+#define NUM_LOGICAL_KEYS 9
+#define MAX_PATH_LENGTH 16
+#define OUTPUT_TAP_MS 10
 
-static const uint8_t logical_masks[NUM_LOGICAL] = {
-    1, 3, 2, 5, 15, 10, 4, 12, 8
+#define N_PHYS BIT(0)
+#define O_PHYS BIT(1)
+#define S_PHYS BIT(2)
+#define A_PHYS BIT(3)
+
+#define N_MASK N_PHYS
+#define M_MASK (N_PHYS | O_PHYS)
+#define O_MASK O_PHYS
+#define R_MASK (N_PHYS | S_PHYS)
+#define D_MASK (N_PHYS | O_PHYS | S_PHYS | A_PHYS)
+#define E_MASK (O_PHYS | A_PHYS)
+#define S_MASK S_PHYS
+#define I_MASK (S_PHYS | A_PHYS)
+#define A_MASK A_PHYS
+
+#define LOGICAL_N 0
+#define LOGICAL_M 1
+#define LOGICAL_O 2
+#define LOGICAL_R 3
+#define LOGICAL_D 4
+#define LOGICAL_E 5
+#define LOGICAL_S 6
+#define LOGICAL_I 7
+#define LOGICAL_A 8
+
+static const uint8_t logical_masks[NUM_LOGICAL_KEYS] = {
+    N_MASK, M_MASK, O_MASK, R_MASK, D_MASK,
+    E_MASK, S_MASK, I_MASK, A_MASK,
 };
 
 struct swipe_def {
-    uint8_t len;
-    uint8_t path[MAX_PATH];
-
+    uint8_t path[MAX_PATH_LENGTH];
+    uint8_t path_len;
     struct zmk_behavior_binding base;
     struct zmk_behavior_binding shifted;
     struct zmk_behavior_binding numeric;
+    struct zmk_behavior_binding hold;
+    bool has_hold;
 };
 
 struct swipe_config {
-    uint32_t interval_ms;
+    uint32_t hold_timeout_ms;
     uint32_t debounce_ms;
-    uint16_t count;
     const struct swipe_def *swipes;
+    uint16_t swipe_count;
 };
 
 struct swipe_data {
     const struct device *dev;
-
     uint8_t pressed_mask;
-    uint8_t path[MAX_PATH];
+    uint8_t path[MAX_PATH_LENGTH];
     uint8_t path_len;
-
     bool output_active;
     bool output_hold;
-
-    bool shift_oneshot;
-    bool shift_locked;
-
     struct zmk_behavior_binding output;
     struct zmk_behavior_binding_event output_event;
-
-    struct k_timer gesture_timer;
+    bool shift_oneshot;
+    bool shift_locked;
+    bool hold_fired;
+    struct k_timer hold_timer;
     struct k_work_delayable transition_work;
     struct k_work_delayable tap_release_work;
 };
 
-/* ---------------------------------------------------------
- * Output handling
- * --------------------------------------------------------- */
-
-static void release_output(struct swipe_data *data)
-{
-    if (!data->output_active) {
-        return;
-    }
-
-    LOG_INF("OUTPUT RELEASE");
-
+static void release_output(struct swipe_data *data) {
+    if (!data->output_active) return;
     k_work_cancel_delayable(&data->tap_release_work);
-
-    zmk_behavior_invoke_binding(
-        &data->output,
-        data->output_event,
-        false
-    );
-
+    zmk_behavior_invoke_binding(&data->output, data->output_event, false);
     data->output_active = false;
     data->output_hold = false;
 }
 
-static void press_output(
-    struct swipe_data *data,
-    const struct zmk_behavior_binding *binding,
-    struct zmk_behavior_binding_event event,
-    bool hold
-)
-{
-    LOG_INF("OUTPUT PRESS: behavior=%s hold=%d",
-            binding->behavior_dev, hold);
-
+static void press_output(struct swipe_data *data, const struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event, bool hold) {
     release_output(data);
-
     data->output = *binding;
     data->output_event = event;
-
-    zmk_behavior_invoke_binding(
-        &data->output,
-        data->output_event,
-        true
-    );
-
+    zmk_behavior_invoke_binding(&data->output, data->output_event, true);
     data->output_active = true;
     data->output_hold = hold;
-
-    if (!hold) {
-        k_work_schedule(
-            &data->tap_release_work,
-            K_MSEC(10)
-        );
-    }
+    if (!hold) k_work_schedule(&data->tap_release_work, K_MSEC(OUTPUT_TAP_MS));
 }
 
-static void tap_release_handler(struct k_work *work)
-{
-    struct k_work_delayable *dwork =
-        k_work_delayable_from_work(work);
-
-    struct swipe_data *data =
-        CONTAINER_OF(
-            dwork,
-            struct swipe_data,
-            tap_release_work
-        );
-
-    LOG_INF("TAP RELEASE TIMER");
-
+static void tap_release_handler(struct k_work *work) {
+    struct k_work_delayable *dwork = k_work_delayable_from_work(work);
+    struct swipe_data *data = CONTAINER_OF(dwork, struct swipe_data, tap_release_work);
     release_output(data);
 }
 
-/* ---------------------------------------------------------
- * Gesture matching
- * --------------------------------------------------------- */
-
-static int logical_index(uint8_t mask)
-{
-    for (int i = 0; i < NUM_LOGICAL; i++) {
-        if (logical_masks[i] == mask) {
-            return i;
-        }
+static int logical_index(uint8_t mask) {
+    for (int i = 0; i < NUM_LOGICAL_KEYS; i++) {
+        if (logical_masks[i] == mask) return i;
     }
-
     return -1;
 }
 
-static void append_position(
-    struct swipe_data *data,
-    uint8_t mask
-)
-{
-    if (mask == 0) {
-        return;
-    }
-
-    if (logical_index(mask) < 0) {
-        LOG_WRN("INVALID MASK: %d", mask);
-        return;
-    }
-
-    if (data->path_len > 0 &&
-        data->path[data->path_len - 1] == mask) {
-        return;
-    }
-
-    if (data->path_len >= MAX_PATH) {
-        LOG_WRN("GESTURE PATH OVERFLOW");
-        data->path_len = 0;
-    }
-
-    data->path[data->path_len++] = mask;
-
-    LOG_INF("APPEND POSITION: mask=%d path_len=%d",
-            mask, data->path_len);
+static void reset_path(struct swipe_data *data) {
+    data->path_len = 0;
 }
 
-static const struct swipe_def *match_path(
-    const struct swipe_config *cfg,
-    const uint8_t *path,
-    uint8_t len
-)
-{
-    for (int i = 0; i < cfg->count; i++) {
-        const struct swipe_def *swipe =
-            &cfg->swipes[i];
-
-        if (swipe->len != len) {
-            continue;
-        }
-
-        if (memcmp(swipe->path, path, len) == 0) {
-            return swipe;
-        }
+static void append_position(struct swipe_data *data, uint8_t mask) {
+    int index = logical_index(mask);
+    if (index < 0) {
+        LOG_WRN("Invalid logical mask: %u", mask);
+        return;
     }
+    if (data->path_len > 0 && data->path[data->path_len - 1] == index) return;
+    if (data->path_len >= MAX_PATH_LENGTH) {
+        LOG_WRN("Gesture path overflow");
+        return;
+    }
+    data->path[data->path_len++] = index;
+    LOG_DBG("Path append: logical=%d mask=%u length=%u", index, mask, data->path_len);
+}
 
+static const struct swipe_def *match_path(const struct swipe_config *cfg, const uint8_t *path, uint8_t path_len) {
+    for (int i = 0; i < cfg->swipe_count; i++) {
+        const struct swipe_def *swipe = &cfg->swipes[i];
+        if (swipe->path_len != path_len) continue;
+        if (memcmp(swipe->path, path, path_len) == 0) return swipe;
+    }
     return NULL;
 }
 
-/* ---------------------------------------------------------
- * Layer gestures
- * --------------------------------------------------------- */
+static void return_to_base(struct swipe_data *data) {
+    zmk_keymap_layer_deactivate(1);
+    zmk_keymap_layer_deactivate(2);
+    data->shift_oneshot = false;
+    data->shift_locked = false;
+}
 
-static bool process_system_gesture(
-    struct swipe_data *data
-)
-{
+static void consume_oneshot_shift(struct swipe_data *data) {
+    if (!data->shift_oneshot || data->shift_locked) return;
+    zmk_keymap_layer_deactivate(2);
+    data->shift_oneshot = false;
+}
+
+static bool process_system_gesture(struct swipe_data *data) {
     const uint8_t *p = data->path;
     const uint8_t len = data->path_len;
 
-    /* E -> O */
-    if (len == 2 && p[0] == 10 && p[1] == 2) {
-
-        LOG_INF("SYSTEM GESTURE: SHIFT");
-
-        if (!data->shift_locked) {
-            zmk_keymap_layer_activate(2);
-
-            if (data->shift_oneshot) {
-                data->shift_locked = true;
-                data->shift_oneshot = false;
-            } else {
-                data->shift_oneshot = true;
-            }
-        }
-
-        return true;
-    }
-
-    /* E -> A */
-    if (len == 2 && p[0] == 10 && p[1] == 8) {
-
-        LOG_INF("SYSTEM GESTURE: BASE");
-
-        zmk_keymap_layer_deactivate(1);
-        zmk_keymap_layer_deactivate(2);
-
-        data->shift_oneshot = false;
-        data->shift_locked = false;
-
-        return true;
-    }
-
-    /* M -> I -> M */
-    if (len == 3 &&
-        p[0] == 3 &&
-        p[1] == 12 &&
-        p[2] == 3) {
-
-        LOG_INF("SYSTEM GESTURE: NUMBER");
-
+    if (len == 5 && p[0] == LOGICAL_M && p[1] == LOGICAL_D && p[2] == LOGICAL_I && p[3] == LOGICAL_D && p[4] == LOGICAL_M) {
         zmk_keymap_layer_activate(1);
         zmk_keymap_layer_deactivate(2);
-
         data->shift_oneshot = false;
         data->shift_locked = false;
-
+        LOG_INF("Entered Number layer");
         return true;
     }
 
-    /* I -> M -> I */
-    if (len == 3 &&
-        p[0] == 12 &&
-        p[1] == 3 &&
-        p[2] == 12) {
+    if (len == 5 && p[0] == LOGICAL_I && p[1] == LOGICAL_D && p[2] == LOGICAL_M && p[3] == LOGICAL_D && p[4] == LOGICAL_I) {
+        return_to_base(data);
+        LOG_INF("Returned to Base layer");
+        return true;
+    }
 
-        LOG_INF("SYSTEM GESTURE: BASE");
-
-        zmk_keymap_layer_deactivate(1);
-        zmk_keymap_layer_deactivate(2);
-
-        data->shift_oneshot = false;
-        data->shift_locked = false;
-
+    if (len == 2 && p[0] == LOGICAL_E && p[1] == LOGICAL_O) {
+        if (data->shift_locked) return true;
+        zmk_keymap_layer_activate(2);
+        if (data->shift_oneshot) {
+            data->shift_oneshot = false;
+            data->shift_locked = true;
+            LOG_INF("Shift locked");
+        } else {
+            data->shift_oneshot = true;
+            LOG_INF("Sticky Shift activated");
+        }
         return true;
     }
 
     return false;
 }
 
-/* ---------------------------------------------------------
- * Resolve gesture
- * --------------------------------------------------------- */
+static const struct zmk_behavior_binding *get_output(struct swipe_data *data, const struct swipe_def *swipe) {
+    if (zmk_keymap_layer_active(1)) return &swipe->numeric;
+    if (zmk_keymap_layer_active(2)) return &swipe->shifted;
+    return &swipe->base;
+}
 
-static void resolve_gesture(struct swipe_data *data)
-{
+static void resolve_gesture(struct swipe_data *data) {
     const struct swipe_config *cfg = data->dev->config;
-
-    LOG_INF("RESOLVE: path_len=%d mask=%d",
-            data->path_len, data->pressed_mask);
-
-    if (data->path_len == 0) {
-        LOG_INF("RESOLVE: EMPTY PATH");
-        return;
-    }
-
+    if (data->path_len == 0) return;
+    LOG_INF("Resolving gesture, length=%u", data->path_len);
     if (process_system_gesture(data)) {
-        data->path_len = 0;
+        reset_path(data);
         return;
     }
-
-    const struct swipe_def *swipe =
-        match_path(cfg, data->path, data->path_len);
-
+    const struct swipe_def *swipe = match_path(cfg, data->path, data->path_len);
     if (!swipe) {
-        LOG_WRN("GESTURE NOT MATCHED");
-
-        data->path_len = 0;
+        LOG_INF("Gesture not found");
+        if (data->shift_oneshot && !data->shift_locked) return_to_base(data);
+        reset_path(data);
         return;
     }
-
-    LOG_INF("GESTURE MATCHED");
-
-    const struct zmk_behavior_binding *output =
-        &swipe->base;
-
-    if (zmk_keymap_layer_active(1)) {
-        output = &swipe->numeric;
-        LOG_INF("OUTPUT LAYER: NUMBER");
-    } else if (zmk_keymap_layer_active(2)) {
-        output = &swipe->shifted;
-        LOG_INF("OUTPUT LAYER: SHIFT");
-    } else {
-        LOG_INF("OUTPUT LAYER: BASE");
-    }
-
+    const struct zmk_behavior_binding *output = get_output(data, swipe);
     struct zmk_behavior_binding_event event = {
         .layer = zmk_keymap_highest_layer_active(),
         .position = 0,
         .timestamp = k_uptime_get(),
     };
-
-    /*
-     * Simple mode:
-     * Hold the output while the final physical chord
-     * remains pressed. Release it on physical release.
-     */
-    bool hold = data->pressed_mask != 0;
-
-    press_output(data, output, event, hold);
-
-    if (data->shift_oneshot && !data->shift_locked) {
-        zmk_keymap_layer_deactivate(2);
-        data->shift_oneshot = false;
-    }
-
-    data->path_len = 0;
+    if (output->behavior_dev != NULL) press_output(data, output, event, false);
+    consume_oneshot_shift(data);
+    reset_path(data);
 }
 
-static void gesture_timer_handler(struct k_timer *timer)
-{
-    struct swipe_data *data =
-        CONTAINER_OF(
-            timer,
-            struct swipe_data,
-            gesture_timer
-        );
+static void hold_timer_handler(struct k_timer *timer) {
+    struct swipe_data *data = CONTAINER_OF(timer, struct swipe_data, hold_timer);
+    if (data->pressed_mask == 0 || data->hold_fired || data->path_len == 0) return;
+    const struct swipe_config *cfg = data->dev->config;
+    const struct swipe_def *swipe = match_path(cfg, data->path, data->path_len);
+    if (!swipe || !swipe->has_hold) return;
+    LOG_INF("Hold timeout fired");
+    data->hold_fired = true;
+    struct zmk_behavior_binding_event event = {
+        .layer = zmk_keymap_highest_layer_active(),
+        .position = 0,
+        .timestamp = k_uptime_get(),
+    };
+    press_output(data, &swipe->hold, event, true);
+    reset_path(data);
+}
 
-    LOG_INF("GESTURE TIMER FIRED");
+static void transition_handler(struct k_work *work) {
+    struct k_work_delayable *dwork = k_work_delayable_from_work(work);
+    struct swipe_data *data = CONTAINER_OF(dwork, struct swipe_data, transition_work);
+
+    LOG_DBG("Transition: mask=%u path_len=%u", data->pressed_mask, data->path_len);
+
+    if (data->pressed_mask != 0) {
+        append_position(data, data->pressed_mask);
+        return;
+    }
+
+    k_timer_stop(&data->hold_timer);
+
+    if (data->hold_fired) {
+        if (data->output_active && data->output_hold) release_output(data);
+        data->hold_fired = false;
+        reset_path(data);
+        return;
+    }
 
     resolve_gesture(data);
 }
 
-/* ---------------------------------------------------------
- * Stable transition processing
- * --------------------------------------------------------- */
-
-static void transition_handler(struct k_work *work)
-{
-    struct k_work_delayable *dwork =
-        k_work_delayable_from_work(work);
-
-    struct swipe_data *data =
-        CONTAINER_OF(
-            dwork,
-            struct swipe_data,
-            transition_work
-        );
-
-    LOG_INF("TRANSITION: mask=%d path_len=%d",
-            data->pressed_mask, data->path_len);
-
-    if (data->pressed_mask != 0 &&
-        data->output_active &&
-        data->output_hold) {
-
-        release_output(data);
-    }
-
-    if (data->pressed_mask != 0) {
-        append_position(
-            data,
-            data->pressed_mask
-        );
-    }
-
-    if (data->path_len > 0) {
-        const struct swipe_config *cfg =
-            data->dev->config;
-
-        LOG_INF("START GESTURE TIMER: %d ms",
-                cfg->interval_ms);
-
-        k_timer_start(
-            &data->gesture_timer,
-            K_MSEC(cfg->interval_ms),
-            K_NO_WAIT
-        );
-    }
-
-    if (data->pressed_mask == 0 &&
-        data->output_active &&
-        data->output_hold) {
-
-        release_output(data);
-    }
-}
-
-/* ---------------------------------------------------------
- * Physical key events
- * --------------------------------------------------------- */
-
-static int swipe_pressed(
-    struct zmk_behavior_binding *binding,
-    struct zmk_behavior_binding_event event
-)
-{
-    const struct device *dev =
-        zmk_behavior_get_binding(binding->behavior_dev);
-
-    if (!dev) {
-        LOG_ERR("DEVICE NOT FOUND");
-        return -ENODEV;
-    }
-
+static int swipe_pressed(struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event) {
+    const struct device *dev = zmk_behavior_get_binding(binding->behavior_dev);
+    if (!dev) return -ENODEV;
     struct swipe_data *data = dev->data;
-
-    if (event.position >= NUM_KEYS) {
-        LOG_ERR("INVALID POSITION: %d", event.position);
-        return -EINVAL;
+    const struct swipe_config *cfg = dev->config;
+    if (event.position >= NUM_PHYSICAL_KEYS) return -EINVAL;
+    uint8_t previous_mask = data->pressed_mask;
+    if (previous_mask == 0) {
+        if (data->output_active && data->output_hold) release_output(data);
+        if (!data->hold_fired) k_timer_start(&data->hold_timer, K_MSEC(cfg->hold_timeout_ms), K_NO_WAIT);
     }
-
-    LOG_INF("PRESSED: position=%d mask_before=%d",
-            event.position, data->pressed_mask);
-
-    if (data->pressed_mask == 0) {
-        if (data->output_active) {
-            release_output(data);
-        }
-
-        data->path_len = 0;
-        k_timer_stop(&data->gesture_timer);
-    }
-
     data->pressed_mask |= BIT(event.position);
-
-    LOG_INF("PRESSED: mask_after=%d", data->pressed_mask);
-
-    const struct swipe_config *cfg = dev->config;
-
-    k_work_reschedule(
-        &data->transition_work,
-        K_MSEC(cfg->debounce_ms)
-    );
-
+    LOG_DBG("Pressed: position=%u mask=%u", event.position, data->pressed_mask);
+    k_work_reschedule(&data->transition_work, K_MSEC(cfg->debounce_ms));
     return ZMK_BEHAVIOR_OPAQUE;
 }
 
-static int swipe_released(
-    struct zmk_behavior_binding *binding,
-    struct zmk_behavior_binding_event event
-)
-{
-    const struct device *dev =
-        zmk_behavior_get_binding(binding->behavior_dev);
-
-    if (!dev) {
-        LOG_ERR("DEVICE NOT FOUND ON RELEASE");
-        return -ENODEV;
-    }
-
+static int swipe_released(struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event) {
+    const struct device *dev = zmk_behavior_get_binding(binding->behavior_dev);
+    if (!dev) return -ENODEV;
     struct swipe_data *data = dev->data;
-
-    if (event.position >= NUM_KEYS) {
-        LOG_ERR("INVALID RELEASE POSITION: %d",
-                event.position);
-        return -EINVAL;
-    }
-
-    LOG_INF("RELEASED: position=%d mask_before=%d",
-            event.position, data->pressed_mask);
-
-    data->pressed_mask &= ~BIT(event.position);
-
-    LOG_INF("RELEASED: mask_after=%d", data->pressed_mask);
-
     const struct swipe_config *cfg = dev->config;
-
-    k_work_reschedule(
-        &data->transition_work,
-        K_MSEC(cfg->debounce_ms)
-    );
-
+    if (event.position >= NUM_PHYSICAL_KEYS) return -EINVAL;
+    data->pressed_mask &= ~BIT(event.position);
+    LOG_DBG("Released: position=%u mask=%u", event.position, data->pressed_mask);
+    k_work_reschedule(&data->transition_work, K_MSEC(cfg->debounce_ms));
     return ZMK_BEHAVIOR_OPAQUE;
 }
-
-/* ---------------------------------------------------------
- * Behavior API
- * --------------------------------------------------------- */
 
 static const struct behavior_driver_api swipe_api = {
     .binding_pressed = swipe_pressed,
     .binding_released = swipe_released,
 };
 
-static int swipe_init(const struct device *dev)
-{
+static int swipe_init(const struct device *dev) {
     struct swipe_data *data = dev->data;
-
-    LOG_INF("SWIPE INIT");
-
+    LOG_INF("Thumby Swipe initialized");
     data->dev = dev;
     data->pressed_mask = 0;
     data->path_len = 0;
-
     data->output_active = false;
     data->output_hold = false;
-
     data->shift_oneshot = false;
     data->shift_locked = false;
-
-    k_timer_init(
-        &data->gesture_timer,
-        gesture_timer_handler,
-        NULL
-    );
-
-    k_work_init_delayable(
-        &data->transition_work,
-        transition_handler
-    );
-
-    k_work_init_delayable(
-        &data->tap_release_work,
-        tap_release_handler
-    );
-
+    data->hold_fired = false;
+    k_timer_init(&data->hold_timer, hold_timer_handler, NULL);
+    k_work_init_delayable(&data->transition_work, transition_handler);
+    k_work_init_delayable(&data->tap_release_work, tap_release_handler);
     return 0;
 }
 
-/* ---------------------------------------------------------
- * Devicetree binding generation
- * --------------------------------------------------------- */
+#define SWIPE_PARAM1(node, prop) \
+    COND_CODE_1(DT_PHA_HAS_CELL(node, prop, param1), \
+        (DT_PHA_BY_IDX(node, prop, 0, param1)), \
+        (0))
 
 #define SWIPE_BINDING(node, prop) { \
-    .behavior_dev = DEVICE_DT_NAME( \
-        DT_PHANDLE_BY_IDX(node, prop, 0)), \
-    .param1 = DT_PHA_BY_IDX(node, prop, 0, param1), \
+    .behavior_dev = DEVICE_DT_NAME(DT_PHANDLE_BY_IDX(node, prop, 0)), \
+    .param1 = SWIPE_PARAM1(node, prop), \
     .param2 = 0, \
 }
 
+#define SWIPE_PATH_ENTRY(node_id, prop, idx) \
+    DT_PROP_BY_IDX(node_id, prop, idx),
+
+#define SWIPE_HOLD_FIELD(node) \
+    COND_CODE_1(DT_NODE_HAS_PROP(node, hold), \
+        (.hold = SWIPE_BINDING(node, hold), .has_hold = true,), \
+        ())
+
 #define SWIPE_ENTRY(node) { \
-    .len = DT_PROP(node, path_len), \
-    .path = { \
-        DT_PROP_BY_IDX(node, path, 0), \
-        DT_PROP_BY_IDX(node, path, 1), \
-        DT_PROP_BY_IDX(node, path, 2), \
-        DT_PROP_BY_IDX(node, path, 3), \
-    }, \
+    .path_len = DT_PROP_LEN(node, path), \
+    .path = { DT_FOREACH_PROP_ELEM(node, path, SWIPE_PATH_ENTRY) }, \
     .base = SWIPE_BINDING(node, base), \
     .shifted = SWIPE_BINDING(node, shifted), \
     .numeric = SWIPE_BINDING(node, numeric), \
+    SWIPE_HOLD_FIELD(node) \
 },
 
 #define SWIPE_INST(n) \
@@ -583,17 +351,11 @@ static int swipe_init(const struct device *dev)
     }; \
     static struct swipe_data data_##n; \
     static const struct swipe_config config_##n = { \
-        .interval_ms = DT_INST_PROP(n, swipe_interval_ms), \
+        .hold_timeout_ms = DT_INST_PROP(n, hold_timeout_ms), \
         .debounce_ms = DT_INST_PROP(n, transition_debounce_ms), \
-        .count = ARRAY_SIZE(swipes_##n), \
         .swipes = swipes_##n, \
+        .swipe_count = ARRAY_SIZE(swipes_##n), \
     }; \
-    BEHAVIOR_DT_INST_DEFINE( \
-        n, swipe_init, NULL, \
-        &data_##n, &config_##n, \
-        POST_KERNEL, \
-        CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, \
-        &swipe_api \
-    );
+    BEHAVIOR_DT_INST_DEFINE(n, swipe_init, NULL, &data_##n, &config_##n, POST_KERNEL, CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &swipe_api);
 
 DT_INST_FOREACH_STATUS_OKAY(SWIPE_INST)

@@ -1,0 +1,40 @@
+description: Thumby physical-to-logical key mapping
+
+compatible: "thumby,virtual-keys"
+
+properties:
+  n-mask:
+    type: int
+    required: true
+
+  m-mask:
+    type: int
+    required: true
+
+  o-mask:
+    type: int
+    required: true
+
+  r-mask:
+    type: int
+    required: true
+
+  d-mask:
+    type: int
+    required: true
+
+  e-mask:
+    type: int
+    required: true
+
+  s-mask:
+    type: int
+    required: true
+
+  i-mask:
+    type: int
+    required: true
+
+  a-mask:
+    type: int
+    required: true

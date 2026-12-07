@@ -1,0 +1,5 @@
+build/
+modules/
+zephyr/
+zmk*/
+thumby.uf2

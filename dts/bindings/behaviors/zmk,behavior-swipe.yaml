@@ -1,17 +1,17 @@
-description: Thumby rolling chord gesture behavior
+description: Thumby dynamic swipe gesture behavior
 compatible: "zmk,behavior-swipe"
 include: zero_param.yaml
 
 properties:
-  sequence-gap-ms:
+  hold-timeout-ms:
     type: int
-    default: 50
+    default: 500
 
   transition-debounce-ms:
     type: int
     default: 5
 
-  swipe-interval-ms:
+  sequence-gap-ms:
     type: int
     default: 50
 
@@ -19,10 +19,6 @@ child-binding:
   properties:
     path:
       type: array
-      required: true
-
-    path-len:
-      type: int
       required: true
 
     base:
@@ -38,4 +34,8 @@ child-binding:
     numeric:
       type: phandle-array
       required: true
+      specifier-space: binding
+
+    hold:
+      type: phandle-array
       specifier-space: binding
