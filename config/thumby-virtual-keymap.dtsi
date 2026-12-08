@@ -1,0 +1,183 @@
+thumby_virtual_keymap: thumby_virtual_keymap {
+    compatible = "thumby,virtual-keymap";
+
+    /* =====================================
+      * BASE LAYER
+      * ===================================== */
+
+    base_layer {
+        bindings = <
+            /* 0-8: Taps */
+            &kp N
+            &kp M
+            &kp O
+            &kp R
+            &kp D
+            &kp E
+            &kp S
+            &kp I
+            &kp A
+
+            /* 9-14: Top-left */
+            &kp EQUAL
+            &kp LBRC
+            &kp AMPERSAND
+            &kp LBRC
+            &kp V
+            &kp LS(N9)
+
+            /* 15-36: Top, top-right, left */
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none
+
+            /* 37-44: Center */
+            &kp W
+            &kp F
+            &kp B
+            &kp Q
+            &kp K
+            &kp Z
+            &kp J
+            &kp X
+
+            /* 45-66: Right, bottom-left, bottom */
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none
+
+            /* 67-72: Bottom-right */
+            A_TILDE
+            A_CIRCUMFLEX
+            A_ACUTE
+            &none
+            &none
+            A_GRAVE
+
+            /* 73: Special */
+            &bootloader
+        >;
+    };
+
+    /* =====================================
+      * NUMBER LAYER
+      * ===================================== */
+
+    num_layer {
+        bindings = <
+            /* 0-8: Taps */
+            &kp N1
+            &kp N2
+            &kp N3
+            &kp N4
+            &kp N5
+            &kp N6
+            &kp N7
+            &kp N8
+            &kp N9
+
+            /* 9-14: Top-left */
+            &kp EQUAL
+            &kp LBRC
+            &kp DOLLAR
+            &kp LBRC
+            &kp LS(DOLLAR)
+            &kp LS(N9)
+
+            /* 15-36 */
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none
+
+            /* 37-44: Center */
+            &none
+            &none
+            &none
+            &none
+            &kp N0
+            &none
+            &none
+            &none
+
+            /* 45-66 */
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none
+
+            /* 67-72 */
+            &none
+            &none
+            &none
+            &none
+            &none
+            &none
+
+            /* 73: Special */
+            &bootloader
+        >;
+    };
+
+    /* =====================================
+      * SHIFT LAYER
+      * ===================================== */
+
+    shift_layer {
+        bindings = <
+            /* 0-8: Taps */
+            &kp LS(N)
+            &kp LS(M)
+            &kp LS(O)
+            &kp LS(R)
+            &kp LS(D)
+            &kp LS(E)
+            &kp LS(S)
+            &kp LS(I)
+            &kp LS(A)
+
+            /* 9-14: Top-left */
+            &kp PLUS
+            &kp LBRC
+            &kp DOLLAR
+            &kp LBRC
+            &kp LS(V)
+            &kp LS(N9)
+
+            /* 15-36 */
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none
+
+            /* 37-44: Center */
+            &kp LS(W)
+            &kp LS(F)
+            &kp LS(B)
+            &kp LS(Q)
+            &kp LS(K)
+            &kp LS(Z)
+            &kp LS(J)
+            &kp LS(X)
+
+            /* 45-66 */
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none &none &none
+            &none &none &none &none
+
+            /* 67-72 */
+            A_TILDE
+            A_CIRCUMFLEX
+            A_ACUTE
+            &none
+            &none
+            A_GRAVE
+
+            /* 73: Special */
+            &bootloader
+        >;
+    };
+};

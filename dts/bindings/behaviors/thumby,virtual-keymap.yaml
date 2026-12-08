@@ -1,0 +1,10 @@
+description: Thumby virtual keymap layer bindings
+
+compatible: "thumby,virtual-keymap"
+
+child-binding:
+  properties:
+    bindings:
+      type: phandle-array
+      required: true
+      specifier-space: binding
