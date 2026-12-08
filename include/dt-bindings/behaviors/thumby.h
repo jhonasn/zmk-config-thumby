@@ -1,10 +1,10 @@
 #pragma once
 
 /* Physical key indices */
-#define PHYS_N 0
-#define PHYS_O 1
-#define PHYS_S 2
-#define PHYS_A 3
+#define TOP_LEFT_SWITCH     0
+#define TOP_RIGHT_SWITCH    1
+#define BOTTOM_LEFT_SWITCH  2
+#define BOTTOM_RIGHT_SWITCH 3
 
 /* Virtual grid positions */
 #define TOP_LEFT_KEY     0
