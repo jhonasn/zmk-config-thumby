@@ -1,38 +1,23 @@
-Hi, I have this Thumby keyboard running with ZMK
+# Thumby: 4 keys swiping gestures keyboard powered by ZMK
 
-Hardware:
-nice!nano V2 clone
-4 physical keys: N, O, S, A
-GPIO pins: 2, 4, 5, 7
-Firmware
-Custom ZMK behavior: zmk,behavior-swipe
-Main implementation: src/swipe.c
-Keymap: config/thumby.keymap
-Custom logical definitions: include/dt-bindings/behaviors/thumby.h
-Working features
-Single-key gestures / virtual keys (same as combos)
-Multi-key gestures.
-Shift and numeric output selection.
-Special gestures: plus, left brace, bootloader.
-Hold support configured directly in thumby.keymap.
-Single-key taps and gestures.
-Important working configuration
-dts
-hold-timeout-ms = <500>;
-transition-debounce-ms = <50>;
-How gestures work: gestures identification happens when all keys are released
-and swipes are always "connected"/holding a button, transition-debounce-ms is needed
-only to catch virtual keys transition.
+With only 4 keys we map them to 73 default keys combining tapping!
+Another special gestures can be mapped and we can use layers, holds, tap-dance, etc to expand this keyboard actions even more.
 
-# How the keyboard work:
+## Hardware:
 
-## Physical keys:
+- nice!nano V2 clone
+- 4 kaihl low profile switches
+- 150mah lithium battery
+
+# How this keyboard work:
+
+## 4 Physical keys:
  - Up left (N)
  - Up right (O)
  - Down left (S)
  - Down right (A)
 
-## Virtual keys (Combos like):
+## 9 Virtual keys (Combos like):
 
 Virtual keys make keyboard taps to form a 3x3 keyboard from 2x2 physical keys.
  - middle up = Up left + up right (M = N + O)
@@ -41,14 +26,20 @@ Virtual keys make keyboard taps to form a 3x3 keyboard from 2x2 physical keys.
  - middle right = up right + down right (E = O + A)
  - middle down = down left + down right (I = S + A)
 
-with that we can form the 3x3 grid like:
-from 2x2:
+With that we can form the 3x3 grid like:
+
+*From 2x2*:
+```
 N O
 S A
-to 3x3:
+```
+
+*To 3x3*:
+```
 N M O
 R D E
 S I A
+```
 
 ## Swipe gestures:
 
