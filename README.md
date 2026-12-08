@@ -1,7 +1,8 @@
 # Thumby: 4 keys swiping gestures keyboard powered by ZMK
 
-With only 4 keys we map them to 73 default keys combining tapping!
-Another special gestures can be mapped and we can use layers, holds, tap-dance, etc to expand this keyboard actions even more.
+With only 4 keys we map them to 73 default keys!
+This is done by combining 64 swiping gestures and 9 tapping keys in a virtual 3x3 grid!
+Another special gestures can be mapped and using layers, holds, tap-dance, etc we can expand this keyboard actions even more.
 
 ## Hardware:
 
