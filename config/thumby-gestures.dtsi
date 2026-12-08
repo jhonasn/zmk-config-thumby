@@ -3,280 +3,178 @@
         key-id = <gesture_index>; \
         path = <__VA_ARGS__>; \
     };
-/* =========================================
- * Position taps
- * ========================================= */
 
+/* Position taps */
 THUMBY_GESTURE(gesture_top_left_tap,
     TOP_LEFT_TAP, TOP_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_top_tap,
     TOP_TAP, TOP_KEY)
-
 THUMBY_GESTURE(gesture_top_right_tap,
     TOP_RIGHT_TAP, TOP_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_left_tap,
     LEFT_TAP, LEFT_KEY)
-
 THUMBY_GESTURE(gesture_center_tap,
     CENTER_TAP, CENTER_KEY)
-
 THUMBY_GESTURE(gesture_right_tap,
     RIGHT_TAP, RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_left_tap,
     BOTTOM_LEFT_TAP, BOTTOM_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_tap,
     BOTTOM_TAP, BOTTOM_KEY)
-
 THUMBY_GESTURE(gesture_bottom_right_tap,
     BOTTOM_RIGHT_TAP, BOTTOM_RIGHT_KEY)
 
-
-/* =========================================
- * Top-left
- * ========================================= */
-
+/* Top-left */
 THUMBY_GESTURE(gesture_top_left_right,
     TOP_LEFT_SWIPE_RIGHT, TOP_LEFT_KEY TOP_KEY)
-
 THUMBY_GESTURE(gesture_top_left_right_long,
     TOP_LEFT_SWIPE_RIGHT_LONG, TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_top_left_down,
     TOP_LEFT_SWIPE_DOWN, TOP_LEFT_KEY LEFT_KEY)
-
 THUMBY_GESTURE(gesture_top_left_down_long,
     TOP_LEFT_SWIPE_DOWN_LONG, TOP_LEFT_KEY LEFT_KEY BOTTOM_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_top_left_down_right,
     TOP_LEFT_SWIPE_DOWN_RIGHT, TOP_LEFT_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_top_left_down_right_long,
     TOP_LEFT_SWIPE_DOWN_RIGHT_LONG, TOP_LEFT_KEY CENTER_KEY BOTTOM_RIGHT_KEY)
 
-
-/* =========================================
- * Top
- * ========================================= */
-
+/* Top */
 THUMBY_GESTURE(gesture_top_left,
     TOP_SWIPE_LEFT, TOP_KEY TOP_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_top_right,
     TOP_SWIPE_RIGHT, TOP_KEY TOP_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_top_down,
     TOP_SWIPE_DOWN, TOP_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_top_down_long,
     TOP_SWIPE_DOWN_LONG, TOP_KEY CENTER_KEY BOTTOM_KEY)
-
 THUMBY_GESTURE(gesture_top_down_left,
     TOP_SWIPE_DOWN_LEFT, TOP_KEY LEFT_KEY)
-
 THUMBY_GESTURE(gesture_top_down_left_long,
     TOP_SWIPE_DOWN_LEFT_LONG, TOP_KEY LEFT_KEY BOTTOM_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_top_down_right,
     TOP_SWIPE_DOWN_RIGHT, TOP_KEY RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_top_down_right_long,
     TOP_SWIPE_DOWN_RIGHT_LONG, TOP_KEY RIGHT_KEY BOTTOM_RIGHT_KEY)
 
-
-/* =========================================
- * Top-right
- * ========================================= */
-
+/* Top-right */
 THUMBY_GESTURE(gesture_top_right_left,
     TOP_RIGHT_SWIPE_LEFT, TOP_RIGHT_KEY TOP_KEY)
-
 THUMBY_GESTURE(gesture_top_right_left_long,
     TOP_RIGHT_SWIPE_LEFT_LONG, TOP_RIGHT_KEY TOP_KEY TOP_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_top_right_down,
     TOP_RIGHT_SWIPE_DOWN, TOP_RIGHT_KEY RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_top_right_down_long,
     TOP_RIGHT_SWIPE_DOWN_LONG, TOP_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_top_right_down_left,
     TOP_RIGHT_SWIPE_DOWN_LEFT, TOP_RIGHT_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_top_right_down_left_long,
     TOP_RIGHT_SWIPE_DOWN_LEFT_LONG, TOP_RIGHT_KEY CENTER_KEY BOTTOM_LEFT_KEY)
 
-
-/* =========================================
- * Left
- * ========================================= */
-
+/* Left */
 THUMBY_GESTURE(gesture_left_up,
     LEFT_SWIPE_UP, LEFT_KEY TOP_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_left_down,
     LEFT_SWIPE_DOWN, LEFT_KEY BOTTOM_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_left_right,
     LEFT_SWIPE_RIGHT, LEFT_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_left_right_long,
     LEFT_SWIPE_RIGHT_LONG, LEFT_KEY CENTER_KEY RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_left_up_right,
     LEFT_SWIPE_UP_RIGHT, LEFT_KEY TOP_KEY)
-
 THUMBY_GESTURE(gesture_left_up_right_long,
     LEFT_SWIPE_UP_RIGHT_LONG, LEFT_KEY TOP_KEY TOP_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_left_down_right,
     LEFT_SWIPE_DOWN_RIGHT, LEFT_KEY BOTTOM_KEY)
-
 THUMBY_GESTURE(gesture_left_down_right_long,
     LEFT_SWIPE_DOWN_RIGHT_LONG, LEFT_KEY BOTTOM_KEY BOTTOM_RIGHT_KEY)
 
-
-/* =========================================
- * Center
- * ========================================= */
-
+/* Center */
 THUMBY_GESTURE(gesture_center_up,
     CENTER_SWIPE_UP, CENTER_KEY TOP_KEY)
-
 THUMBY_GESTURE(gesture_center_up_right,
     CENTER_SWIPE_UP_RIGHT, CENTER_KEY TOP_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_center_right,
     CENTER_SWIPE_RIGHT, CENTER_KEY RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_center_down_right,
     CENTER_SWIPE_DOWN_RIGHT, CENTER_KEY BOTTOM_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_center_down,
     CENTER_SWIPE_DOWN, CENTER_KEY BOTTOM_KEY)
-
 THUMBY_GESTURE(gesture_center_down_left,
     CENTER_SWIPE_DOWN_LEFT, CENTER_KEY BOTTOM_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_center_left,
     CENTER_SWIPE_LEFT, CENTER_KEY LEFT_KEY)
-
 THUMBY_GESTURE(gesture_center_up_left,
     CENTER_SWIPE_UP_LEFT, CENTER_KEY TOP_LEFT_KEY)
 
-
-/* =========================================
- * Right
- * ========================================= */
-
+/* Right */
 THUMBY_GESTURE(gesture_right_up,
     RIGHT_SWIPE_UP, RIGHT_KEY TOP_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_right_down,
     RIGHT_SWIPE_DOWN, RIGHT_KEY BOTTOM_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_right_left,
     RIGHT_SWIPE_LEFT, RIGHT_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_right_left_long,
     RIGHT_SWIPE_LEFT_LONG, RIGHT_KEY CENTER_KEY LEFT_KEY)
-
 THUMBY_GESTURE(gesture_right_up_left,
     RIGHT_SWIPE_UP_LEFT, RIGHT_KEY TOP_KEY)
-
 THUMBY_GESTURE(gesture_right_up_left_long,
     RIGHT_SWIPE_UP_LEFT_LONG, RIGHT_KEY TOP_KEY TOP_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_right_down_left,
     RIGHT_SWIPE_DOWN_LEFT, RIGHT_KEY BOTTOM_KEY)
-
 THUMBY_GESTURE(gesture_right_down_left_long,
     RIGHT_SWIPE_DOWN_LEFT_LONG, RIGHT_KEY BOTTOM_KEY BOTTOM_LEFT_KEY)
 
-
-/* =========================================
- * Bottom-left
- * ========================================= */
-
+/* Bottom-left */
 THUMBY_GESTURE(gesture_bottom_left_up,
     BOTTOM_LEFT_SWIPE_UP, BOTTOM_LEFT_KEY LEFT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_left_up_long,
     BOTTOM_LEFT_SWIPE_UP_LONG, BOTTOM_LEFT_KEY LEFT_KEY TOP_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_left_right,
     BOTTOM_LEFT_SWIPE_RIGHT, BOTTOM_LEFT_KEY BOTTOM_KEY)
-
 THUMBY_GESTURE(gesture_bottom_left_right_long,
     BOTTOM_LEFT_SWIPE_RIGHT_LONG, BOTTOM_LEFT_KEY BOTTOM_KEY BOTTOM_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_left_up_right,
     BOTTOM_LEFT_SWIPE_UP_RIGHT, BOTTOM_LEFT_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_bottom_left_up_right_long,
     BOTTOM_LEFT_SWIPE_UP_RIGHT_LONG, BOTTOM_LEFT_KEY CENTER_KEY TOP_RIGHT_KEY)
 
-
-/* =========================================
- * Bottom
- * ========================================= */
-
+/* Bottom */
 THUMBY_GESTURE(gesture_bottom_up,
     BOTTOM_SWIPE_UP, BOTTOM_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_bottom_up_long,
     BOTTOM_SWIPE_UP_LONG, BOTTOM_KEY CENTER_KEY TOP_KEY)
-
 THUMBY_GESTURE(gesture_bottom_left,
     BOTTOM_SWIPE_LEFT, BOTTOM_KEY BOTTOM_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_right,
     BOTTOM_SWIPE_RIGHT, BOTTOM_KEY BOTTOM_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_up_left,
     BOTTOM_SWIPE_UP_LEFT, BOTTOM_KEY LEFT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_up_left_long,
     BOTTOM_SWIPE_UP_LEFT_LONG, BOTTOM_KEY LEFT_KEY TOP_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_up_right,
     BOTTOM_SWIPE_UP_RIGHT, BOTTOM_KEY RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_up_right_long,
     BOTTOM_SWIPE_UP_RIGHT_LONG, BOTTOM_KEY RIGHT_KEY TOP_RIGHT_KEY)
 
-
-/* =========================================
- * Bottom-right
- * ========================================= */
-
+/* Bottom-right */
 THUMBY_GESTURE(gesture_bottom_right_up,
     BOTTOM_RIGHT_SWIPE_UP, BOTTOM_RIGHT_KEY RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_right_up_long,
     BOTTOM_RIGHT_SWIPE_UP_LONG, BOTTOM_RIGHT_KEY RIGHT_KEY TOP_RIGHT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_right_left,
     BOTTOM_RIGHT_SWIPE_LEFT, BOTTOM_RIGHT_KEY BOTTOM_KEY)
-
 THUMBY_GESTURE(gesture_bottom_right_left_long,
     BOTTOM_RIGHT_SWIPE_LEFT_LONG, BOTTOM_RIGHT_KEY BOTTOM_KEY BOTTOM_LEFT_KEY)
-
 THUMBY_GESTURE(gesture_bottom_right_up_left,
     BOTTOM_RIGHT_SWIPE_UP_LEFT, BOTTOM_RIGHT_KEY CENTER_KEY)
-
 THUMBY_GESTURE(gesture_bottom_right_up_left_long,
     BOTTOM_RIGHT_SWIPE_UP_LEFT_LONG, BOTTOM_RIGHT_KEY CENTER_KEY TOP_LEFT_KEY)
 
-
-/* =========================================
- * Special gestures
- * ========================================= */
-
+/* Special gestures */
 THUMBY_GESTURE(gesture_bootloader,
-    SPECIAL_BOOTLOADER, CENTER_KEY TOP_RIGHT_KEY CENTER_KEY BOTTOM_LEFT_KEY CENTER_KEY)
+    SPECIAL_BOOTLOADER,
+    TOP_LEFT_KEY TOP_KEY
+    TOP_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY BOTTOM_KEY
+    BOTTOM_LEFT_KEY LEFT_KEY TOP_LEFT_KEY)
 
 #undef THUMBY_GESTURE
