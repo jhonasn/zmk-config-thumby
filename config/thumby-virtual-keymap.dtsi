@@ -92,97 +92,6 @@ thumby_virtual_keymap: thumby_virtual_keymap {
         >;
     };
 
-    /* NUMBER LAYER */
-    num_layer {
-        bindings = <
-            /* Taps */
-            &kp N1 /* top left */
-            &kp N2 /* top */
-            &kp N3 /* top right */
-            &kp N4 /* left */
-            &kp N5 /* center */
-            &kp N6 /* left */
-            &kp N7 /* bottom left */
-            &kp N8 /* bottom */
-            &kp N9 /* bottom right */
-            /* Top-left */
-            &kp EQUAL      /* right */
-            &kp LBRC       /* right long */
-            &kp DOLLAR     /* down */
-            &kp LBRC       /* down long */
-            &kp LS(DOLLAR) /* down right */
-            &kp LS(N9)     /* down right long */
-            /* Top */
-            &none /* left */
-            &none /* right */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
-            &none /* down right */
-            &none /* down right long */
-            /* Top-right */
-            &none /* left */
-            &none /* left long */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
-            /* Left */
-            &none /* up */
-            &none /* down */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
-            &none /* down right */
-            &none /* down right long */
-            /* Center */
-            &none   /* up */
-            &none   /* up right */
-            &none   /* right */
-            &none   /* down right */
-            &kp N0  /* down */
-            &none   /* down left */
-            &none   /* left */
-            &none   /* up left */
-            /* Right */
-            &none /* up */
-            &none /* down */
-            &none /* left */
-            &none /* left long */
-            &none /* up left */
-            &none /* up left long */
-            &none /* down left */
-            &none /* down left long */
-            /* Bottom-left */
-            &none /* up */
-            &none /* up long */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
-            /* Bottom */
-            &none /* up */
-            &none /* up long */
-            &none /* left */
-            &none /* right */
-            &none /* up left */
-            &none /* up left long */
-            &none /* up right */
-            &none /* up right long */
-            /* Bottom-right */
-            &none /* up */
-            &none /* up long */
-            &none /* left */
-            &none /* left long */
-            &none /* up left */
-            &none /* up left long */
-            /* Special */
-            &bootloader
-        >;
-    };
-
     /* SHIFT LAYER */
     shift_layer {
         bindings = <
@@ -269,6 +178,97 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &none         /* left long */
             &none         /* up left */
             A_GRAVE       /* up left long */
+            /* Special */
+            &bootloader
+        >;
+    };
+
+    /* NUMBER LAYER */
+    num_layer {
+        bindings = <
+            /* Taps */
+            &kp N1 /* top left */
+            &kp N2 /* top */
+            &kp N3 /* top right */
+            &kp N4 /* left */
+            &kp N5 /* center */
+            &kp N6 /* left */
+            &kp N7 /* bottom left */
+            &kp N8 /* bottom */
+            &kp N9 /* bottom right */
+            /* Top-left */
+            &kp EQUAL      /* right */
+            &kp LBRC       /* right long */
+            &kp DOLLAR     /* down */
+            &kp LBRC       /* down long */
+            &kp LS(DOLLAR) /* down right */
+            &kp LS(N9)     /* down right long */
+            /* Top */
+            &none /* left */
+            &none /* right */
+            &none /* down */
+            &none /* down long */
+            &none /* down left */
+            &none /* down left long */
+            &none /* down right */
+            &none /* down right long */
+            /* Top-right */
+            &none /* left */
+            &none /* left long */
+            &none /* down */
+            &none /* down long */
+            &none /* down left */
+            &none /* down left long */
+            /* Left */
+            &none /* up */
+            &none /* down */
+            &none /* right */
+            &none /* right long */
+            &none /* up right */
+            &none /* up right long */
+            &none /* down right */
+            &none /* down right long */
+            /* Center */
+            &none   /* up */
+            &none   /* up right */
+            &none   /* right */
+            &none   /* down right */
+            &kp N0  /* down */
+            &none   /* down left */
+            &none   /* left */
+            &none   /* up left */
+            /* Right */
+            &none /* up */
+            &none /* down */
+            &none /* left */
+            &none /* left long */
+            &none /* up left */
+            &none /* up left long */
+            &none /* down left */
+            &none /* down left long */
+            /* Bottom-left */
+            &none /* up */
+            &none /* up long */
+            &none /* right */
+            &none /* right long */
+            &none /* up right */
+            &none /* up right long */
+            /* Bottom */
+            &none /* up */
+            &none /* up long */
+            &none /* left */
+            &none /* right */
+            &none /* up left */
+            &none /* up left long */
+            &none /* up right */
+            &none /* up right long */
+            /* Bottom-right */
+            &none /* up */
+            &none /* up long */
+            &none /* left */
+            &none /* left long */
+            &none /* up left */
+            &none /* up left long */
             /* Special */
             &bootloader
         >;
