@@ -110,10 +110,4 @@
 #define BOTTOM_RIGHT_SWIPE_UP_LEFT     71
 #define BOTTOM_RIGHT_SWIPE_UP_LEFT_LONG 72
 
-/* Special gestures: 73+ */
-#define SPECIAL_BOOTLOADER             73
-#define BASE_LAYER                     75
-#define NUMBER_LAYER                   74
-
-#define THUMBY_STANDARD_GESTURE_COUNT 73
-#define THUMBY_GESTURE_COUNT          75
+#define THUMBY_GESTURE_COUNT          73

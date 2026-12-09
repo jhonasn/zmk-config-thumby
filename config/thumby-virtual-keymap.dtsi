@@ -1,3 +1,30 @@
+behaviors {
+    tdn: tap_dance_n {
+        compatible = "zmk,behavior-tap-dance";
+        #binding-cells = <0>;
+        tapping-term-ms = <200>;
+        bindings = <&mt N1 N>, <&sk LCTRL>, <&kp A>;
+    };
+    tdo: tap_dance_o {
+        compatible = "zmk,behavior-tap-dance";
+        #binding-cells = <0>;
+        tapping-term-ms = <200>;
+        bindings = <&mt N3 O>, <&sk LGUI>, <&kp B>;
+    };
+    tds: tap_dance_s {
+        compatible = "zmk,behavior-tap-dance";
+        #binding-cells = <0>;
+        tapping-term-ms = <200>;
+        bindings = <&mt N7 S>, <&sk LSHIFT>, <&kp C>;
+    };
+    tda: tap_dance_a {
+        compatible = "zmk,behavior-tap-dance";
+        #binding-cells = <0>;
+        tapping-term-ms = <200>;
+        bindings = <&mt N9 A>, <&sk LALT>, <&kp D>;
+    };
+};
+
 thumby_virtual_keymap: thumby_virtual_keymap {
     compatible = "thumby,virtual-keymap";
 
@@ -5,15 +32,15 @@ thumby_virtual_keymap: thumby_virtual_keymap {
     base_layer {
         bindings = <
             /* Taps */
-            &kp N /* top left */
-            &kp M /* top */
-            &kp O /* top right */
-            &kp R /* left */
-            &kp D /* center */
-            &kp E /* left */
-            &kp S /* bottom left */
-            &kp I /* bottom */
-            &kp A /* bottom right */
+            &tdn      /* top left */
+            &tdn      /* top */
+            &tdo      /* top right */
+            &mt N4 R  /* left */
+            &mt N5 D  /* center */
+            &mt N6 E  /* left */
+            &tds      /* bottom left */
+            &mt N8 I  /* bottom */
+            &tda      /* bottom right */
             /* Top-left */
             &kp EQUAL     /* right */
             &kp PLUS      /* right long */
@@ -22,8 +49,8 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp V         /* down right */
             &kp HASH      /* down right long */
             /* Top */
-            &kp EXCLAMATION   /* left */
-            &kp QUESTION      /* right */
+            &kp QUESTION      /* left */
+            &kp EXCLAMATION   /* right */
             &kp H             /* down */
             &kp STAR          /* down long */
             &kp SLASH         /* down left */
@@ -32,14 +59,14 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp SINGLE_QUOTE  /* down right long */
             /* Top-right */
             &uc C_CEDILLA     /* left */
-            &uc O_ACUTE      /* left long */
-            &uc O_TILDE      /* down */
-            &uc O_CIRCUMFLEX /* down long */
-            &kp C        /* down left */
-            &kp AT_SIGN  /* down left long */
+            &uc O_ACUTE       /* left long */
+            &uc O_TILDE       /* down */
+            &uc O_CIRCUMFLEX  /* down long */
+            &kp C             /* down left */
+            &kp AT_SIGN       /* down left long */
             /* Left */
             &kp ENTER             /* up */
-            &kp SPACE             /* down */
+            &kp BACKSPACE         /* down */
             &kp P                 /* right */
             &kp LEFT_PARENTHESIS  /* right long */
             &kp PERCENT           /* up right */
@@ -47,22 +74,22 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp UNDERSCORE        /* down right */
             &kp LEFT_BRACKET      /* down right long */
             /* Center */
-            &kp W /* up */
-            &kp F /* up right */
-            &kp B /* right */
-            &kp Q /* down right */
-            &kp K /* down */
-            &kp Z /* down left */
-            &kp J /* left */
-            &kp X /* up left */
+            &kp W     /* up */
+            &kp F     /* up right */
+            &kp B     /* right */
+            &kp Q     /* down right */
+            &mt N0 K  /* down */
+            &kp Z     /* down left */
+            &kp J     /* left */
+            &kp X     /* up left */
             /* Right */
             &sl 1                 /* up */
-            &kp BACKSPACE         /* down */
+            &kp SPACE             /* down */
             &kp T                 /* left */
             &kp RIGHT_PARENTHESIS /* left long */
-            &uc E_ACUTE               /* up left */
+            &uc E_ACUTE           /* up left */
             &kp LEFT_BRACE        /* up left long */
-            &uc E_CIRCUMFLEX          /* down left */
+            &uc E_CIRCUMFLEX      /* down left */
             &kp RIGHT_BRACE       /* down left long */
             /* Bottom-left */
             &kp SEMICOLON /* up */
@@ -78,19 +105,15 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp Y             /* right */
             &kp DOT           /* up left */
             &kp LESS_THAN     /* up left long */
-            &uc I_ACUTE           /* up right */
+            &uc I_ACUTE       /* up right */
             &kp GREATER_THAN  /* up right long */
             /* Bottom-right */
             &uc A_TILDE       /* up */
             &uc A_CIRCUMFLEX  /* up long */
             &uc U_ACUTE       /* left */
             &uc A_ACUTE       /* left long */
-            &kp U         /* up left */
+            &kp U             /* up left */
             &uc A_GRAVE       /* up left long */
-            /* Special */
-            &bootloader
-            &kp B/* &tog 0 */
-            &kp N/* &tog 2 */
         >;
     };
 
@@ -180,10 +203,6 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &uc A_ACUTE_UPPER       /* left long */
             &kp LS(U)               /* up left */
             &uc A_GRAVE_UPPER       /* up left long */
-            /* Special */
-            &bootloader
-            &tog 0
-            &tog 2
         >;
     };
 
@@ -233,14 +252,14 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &trans /* down right */
             &trans /* down right long */
             /* Center */
-            &trans   /* up */
-            &trans   /* up right */
-            &trans   /* right */
-            &trans   /* down right */
+            &trans  /* up */
+            &trans  /* up right */
+            &trans  /* right */
+            &trans  /* down right */
             &kp N0  /* down */
-            &trans   /* down left */
-            &trans   /* left */
-            &trans   /* up left */
+            &trans  /* down left */
+            &trans  /* left */
+            &trans  /* up left */
             /* Right */
             &trans /* up */
             &trans /* down */
@@ -273,10 +292,47 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &trans /* left long */
             &trans /* up left */
             &trans /* up left long */
-            /* Special */
-            &bootloader
-            &tog 0
-            &tog 2
         >;
+    };
+
+    /* CUSTOM GESTURES */
+    gestures: gestures {
+      compatible = "thumby,virtual-keymap-gestures";
+      count = <7>;
+
+      bootloader {
+          path = <TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY
+          RIGHT_KEY BOTTOM_RIGHT_KEY BOTTOM_KEY
+          BOTTOM_LEFT_KEY LEFT_KEY TOP_LEFT_KEY>;
+          bindings = <&bootloader>;
+      };
+      base_layer {
+          path = <TOP_KEY CENTER_KEY TOP_KEY>;
+          bindings = <&to 0>;
+      };
+      number_layer {
+          path = <BOTTOM_KEY CENTER_KEY BOTTOM_KEY>;
+          bindings = <&to 2>;
+      };
+      navigation_layer {
+          path = <RIGHT CENTER_KEY RIGHT_KEY>;
+          bindings = <&to 3>;
+      };
+      control {
+          path = <TOP_LEFT_KEY LEFT_KEY TOP_LEFT_KEY>;
+          bindings = <&sk LCTRL>;
+      };
+      meta {
+          path = <TOP_RIGHT_KEY RIGHT_KEY TOP_RIGHT_KEY>;
+          bindings = <&sk LGUI>;
+      };
+      shift {
+          path = <BOTTOM_LEFT_KEY LEFT_KEY BOTTOM_LEFT_KEY>;
+          bindings = <&sk LSHIFT>;
+      };
+      alt {
+          path = <BOTTOM_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY>;
+          bindings = <&sk LALT>;
+      };
     };
 };

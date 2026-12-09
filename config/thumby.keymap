@@ -9,12 +9,17 @@
   default-mode = <UC_MODE_LINUX>;  // Default to Linux input system
 };
 
+&sk {
+    release-after-ms = <1000>;
+    quick-release;
+};
+
 / {
     swipe: swipe {
         compatible = "zmk,behavior-swipe";
         #binding-cells = <0>;
-
-        transition-debounce-ms = <50>;
+        transition-debounce-ms = <30>;
+        swipe-timeout-ms = <200>;
 
         #include "thumby-gestures.dtsi"
     };

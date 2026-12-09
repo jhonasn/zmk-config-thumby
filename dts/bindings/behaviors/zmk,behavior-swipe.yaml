@@ -8,6 +8,10 @@ properties:
     type: int
     default: 50
 
+  swipe-timeout-ms:
+    type: int
+    default: 500
+
 child-binding:
   properties:
     key-id:

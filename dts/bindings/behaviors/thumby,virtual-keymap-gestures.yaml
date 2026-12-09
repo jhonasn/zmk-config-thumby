@@ -1,0 +1,19 @@
+description: Thumby special gestures
+
+compatible: "thumby,virtual-keymap-gestures"
+
+properties:
+  count:
+    type: int
+    required: true
+
+child-binding:
+  properties:
+    path:
+      type: array
+      required: true
+
+    bindings:
+      type: phandle-array
+      required: true
+      specifier-space: binding
