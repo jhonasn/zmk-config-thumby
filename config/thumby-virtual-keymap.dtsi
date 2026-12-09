@@ -16,36 +16,36 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp A /* bottom right */
             /* Top-left */
             &kp EQUAL     /* right */
-            &kp LBRC      /* right long */
+            &kp PLUS      /* right long */
             &kp AMPERSAND /* down */
-            &kp LBRC      /* down long */
+            &kp DOLLAR    /* down long */
             &kp V         /* down right */
-            &kp LS(N9)    /* down right long */
+            &kp HASH      /* down right long */
             /* Top */
-            &none /* left */
-            &none /* right */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
-            &none /* down right */
-            &none /* down right long */
+            &kp EXCLAMATION   /* left */
+            &kp QUESTION      /* right */
+            &kp H             /* down */
+            &kp STAR          /* down long */
+            &kp SLASH         /* down left */
+            &kp DOUBLE_QUOTES /* down left long */
+            &kp BACKSLASH     /* down right */
+            &kp SINGLE_QUOTE  /* down right long */
             /* Top-right */
-            &none /* left */
-            &none /* left long */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
+            C_CEDILLA     /* left */
+            O_ACUTE      /* left long */
+            O_TILDE      /* down */
+            O_CIRCUMFLEX /* down long */
+            &kp C        /* down left */
+            &kp AT_SIGN  /* down left long */
             /* Left */
-            &none /* up */
-            &none /* down */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
-            &none /* down right */
-            &none /* down right long */
+            &kp ENTER             /* up */
+            &kp SPACE             /* down */
+            &kp P                 /* right */
+            &kp LEFT_PARENTHESIS  /* right long */
+            &kp PERCENT           /* up right */
+            &kp LEFT_BRACE        /* up right long */
+            &kp UNDERSCORE        /* down right */
+            &kp LEFT_BRACKET      /* down right long */
             /* Center */
             &kp W /* up */
             &kp F /* up right */
@@ -56,39 +56,41 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp J /* left */
             &kp X /* up left */
             /* Right */
-            &none /* up */
-            &none /* down */
-            &none /* left */
-            &none /* left long */
-            &none /* up left */
-            &none /* up left long */
-            &none /* down left */
-            &none /* down left long */
+            &sl 1                 /* up */
+            &kp BACKSPACE         /* down */
+            &kp T                 /* left */
+            &kp RIGHT_PARENTHESIS /* left long */
+            E_ACUTE               /* up left */
+            &kp LEFT_BRACE        /* up left long */
+            E_CIRCUMFLEX          /* down left */
+            &kp RIGHT_BRACE       /* down left long */
             /* Bottom-left */
-            &none /* up */
-            &none /* up long */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
+            &kp SEMICOLON /* up */
+            &kp TILDE     /* up long */
+            &kp COLON     /* right */
+            &kp CARET     /* right long */
+            &kp L         /* up right */
+            &kp PIPE      /* up right long */
             /* Bottom */
-            &none /* up */
-            &none /* up long */
-            &none /* left */
-            &none /* right */
-            &none /* up left */
-            &none /* up left long */
-            &none /* up right */
-            &none /* up right long */
+            &kp G             /* up */
+            &kp MINUS         /* up long */
+            &kp COMMA         /* left */
+            &kp Y             /* right */
+            &kp DOT           /* up left */
+            &kp LESS_THAN     /* up left long */
+            I_ACUTE           /* up right */
+            &kp GREATER_THAN  /* up right long */
             /* Bottom-right */
-            A_TILDE /* up */
-            A_CIRCUMFLEX /* up long */
-            A_ACUTE /* left */
-            &none /* left long */
-            &none /* up left */
-            A_GRAVE /* up left long */
+            A_TILDE       /* up */
+            A_CIRCUMFLEX  /* up long */
+            U_ACUTE       /* left */
+            A_ACUTE       /* left long */
+            &kp U         /* up left */
+            A_GRAVE       /* up left long */
             /* Special */
             &bootloader
+            &kp B/* &tog 0 */
+            &kp N/* &tog 2 */
         >;
     };
 
@@ -106,37 +108,37 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp LS(I) /* bottom */
             &kp LS(A) /* bottom right */
             /* Top-left */
-            &kp PLUS    /* right */
-            &kp LBRC    /* right long */
-            &kp DOLLAR  /* down */
-            &kp LBRC    /* down long */
-            &kp LS(V)   /* down right */
-            &kp LS(N9)  /* down right long */
+            &trans    /* right */
+            &trans    /* right long */
+            &trans    /* down */
+            &trans    /* down long */
+            &kp LS(V) /* down right */
+            &trans    /* down right long */
             /* Top */
-            &none /* left */
-            &none /* right */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
-            &none /* down right */
-            &none /* down right long */
+            &trans    /* left */
+            &trans    /* right */
+            &kp LS(H) /* down */
+            &trans    /* down long */
+            &trans    /* down left */
+            &trans    /* down left long */
+            &trans    /* down right */
+            &trans    /* down right long */
             /* Top-right */
-            &none /* left */
-            &none /* left long */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
+            &trans /*mt LS(C_CEDILLA)     /* left */
+            &trans /*kp LS(O_ACUTE)       /* left long */
+            &trans /*kp LS(O_TILDE)       /* down */
+            &trans /*kp LS(O_CIRCUMFLEX)  /* down long */
+            &trans /*kp LS(C)             /* down left */
+            &trans /* down left long */
             /* Left */
-            &none /* up */
-            &none /* down */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
-            &none /* down right */
-            &none /* down right long */
+            &trans      /* up */
+            &trans      /* down */
+            &kp LS(P)   /* right */
+            &trans      /* right long */
+            &trans      /* up right */
+            &trans      /* up right long */
+            &trans      /* down right */
+            &trans      /* down right long */
             /* Center */
             &kp LS(W) /* up */
             &kp LS(F) /* up right */
@@ -147,39 +149,41 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp LS(J) /* left */
             &kp LS(X) /* up left */
             /* Right */
-            &none /* up */
-            &none /* down */
-            &none /* left */
-            &none /* left long */
-            &none /* up left */
-            &none /* up left long */
-            &none /* down left */
-            &none /* down left long */
+            &tog 1/* up */
+            &trans/* down */
+            &kp LS(T)/* left */
+            &trans/* left long */
+            &trans /*mt LSHIFT E_ACUTE/* up left */
+            &trans                /* up left long */
+            &trans /*mt LSHIFT E_CIRCUMFLEX /* down left */
+            &trans/* down left long */
             /* Bottom-left */
-            &none /* up */
-            &none /* up long */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
+            &trans /* up */
+            &trans /* up long */
+            &trans /* right */
+            &trans /* right long */
+            &trans /* up right */
+            &trans /* up right long */
             /* Bottom */
-            &none /* up */
-            &none /* up long */
-            &none /* left */
-            &none /* right */
-            &none /* up left */
-            &none /* up left long */
-            &none /* up right */
-            &none /* up right long */
+            &trans    /* up */
+            &trans    /* up long */
+            &trans    /* left */
+            &trans    /* right */
+            &trans    /* up left */
+            &trans    /* up left long */
+            &kp LS(L) /* up right */
+            &trans    /* up right long */
             /* Bottom-right */
-            A_TILDE       /* up */
-            A_CIRCUMFLEX  /* up long */
-            A_ACUTE       /* left */
-            &none         /* left long */
-            &none         /* up left */
-            A_GRAVE       /* up left long */
+            &trans /*mt LSHIFT A_TILDE       /* up */
+            &trans /*mt LSHIFT A_CIRCUMFLEX  /* up long */
+            &trans /*mt LSHIFT U_ACUTE       /* left */
+            &trans /*mt LSHIFT A_ACUTE       /* left long */
+            &kp LS(U)         /* up left */
+            &trans /*mt LSHIFT A_GRAVE       /* up left long */
             /* Special */
             &bootloader
+            &tog 0
+            &tog 2
         >;
     };
 
@@ -197,80 +201,82 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp N8 /* bottom */
             &kp N9 /* bottom right */
             /* Top-left */
-            &kp EQUAL      /* right */
-            &kp LBRC       /* right long */
-            &kp DOLLAR     /* down */
-            &kp LBRC       /* down long */
-            &kp LS(DOLLAR) /* down right */
-            &kp LS(N9)     /* down right long */
+            &trans  /* right */
+            &trans  /* right long */
+            &trans  /* down */
+            &trans  /* down long */
+            &trans  /* down right */
+            &trans  /* down right long */
             /* Top */
-            &none /* left */
-            &none /* right */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
-            &none /* down right */
-            &none /* down right long */
+            &trans /* left */
+            &trans /* right */
+            &trans /* down */
+            &trans /* down long */
+            &trans /* down left */
+            &trans /* down left long */
+            &trans /* down right */
+            &trans /* down right long */
             /* Top-right */
-            &none /* left */
-            &none /* left long */
-            &none /* down */
-            &none /* down long */
-            &none /* down left */
-            &none /* down left long */
+            &trans /* left */
+            &trans /* left long */
+            &trans /* down */
+            &trans /* down long */
+            &trans /* down left */
+            &trans /* down left long */
             /* Left */
-            &none /* up */
-            &none /* down */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
-            &none /* down right */
-            &none /* down right long */
+            &trans /* up */
+            &trans /* down */
+            &trans /* right */
+            &trans /* right long */
+            &trans /* up right */
+            &trans /* up right long */
+            &trans /* down right */
+            &trans /* down right long */
             /* Center */
-            &none   /* up */
-            &none   /* up right */
-            &none   /* right */
-            &none   /* down right */
+            &trans   /* up */
+            &trans   /* up right */
+            &trans   /* right */
+            &trans   /* down right */
             &kp N0  /* down */
-            &none   /* down left */
-            &none   /* left */
-            &none   /* up left */
+            &trans   /* down left */
+            &trans   /* left */
+            &trans   /* up left */
             /* Right */
-            &none /* up */
-            &none /* down */
-            &none /* left */
-            &none /* left long */
-            &none /* up left */
-            &none /* up left long */
-            &none /* down left */
-            &none /* down left long */
+            &trans /* up */
+            &trans /* down */
+            &trans /* left */
+            &trans /* left long */
+            &trans /* up left */
+            &trans /* up left long */
+            &trans /* down left */
+            &trans /* down left long */
             /* Bottom-left */
-            &none /* up */
-            &none /* up long */
-            &none /* right */
-            &none /* right long */
-            &none /* up right */
-            &none /* up right long */
+            &trans /* up */
+            &trans /* up long */
+            &trans /* right */
+            &trans /* right long */
+            &trans /* up right */
+            &trans /* up right long */
             /* Bottom */
-            &none /* up */
-            &none /* up long */
-            &none /* left */
-            &none /* right */
-            &none /* up left */
-            &none /* up left long */
-            &none /* up right */
-            &none /* up right long */
+            &trans /* up */
+            &trans /* up long */
+            &trans /* left */
+            &trans /* right */
+            &trans /* up left */
+            &trans /* up left long */
+            &trans /* up right */
+            &trans /* up right long */
             /* Bottom-right */
-            &none /* up */
-            &none /* up long */
-            &none /* left */
-            &none /* left long */
-            &none /* up left */
-            &none /* up left long */
+            &trans /* up */
+            &trans /* up long */
+            &trans /* left */
+            &trans /* left long */
+            &trans /* up left */
+            &trans /* up left long */
             /* Special */
             &bootloader
+            &tog 0
+            &tog 2
         >;
     };
 };

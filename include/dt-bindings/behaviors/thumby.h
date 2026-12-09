@@ -112,6 +112,8 @@
 
 /* Special gestures: 73+ */
 #define SPECIAL_BOOTLOADER             73
+#define BASE_LAYER                     75
+#define NUMBER_LAYER                   74
 
 #define THUMBY_STANDARD_GESTURE_COUNT 73
-#define THUMBY_GESTURE_COUNT          74
+#define THUMBY_GESTURE_COUNT          75

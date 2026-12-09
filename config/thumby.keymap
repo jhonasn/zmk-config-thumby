@@ -27,6 +27,14 @@
             >;
         };
 
+        /* for testing */
+        /* default_layer { */
+        /*     display-name = "Base"; */
+        /*     bindings = < */
+        /*         &kp N &kp O &kp S &kp A */
+        /*     >; */
+        /* }; */
+
         num_layer {
             display-name = "Number";
             bindings = <

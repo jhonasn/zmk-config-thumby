@@ -6,6 +6,8 @@
 #define E_ACUTE       &uc 0x00E9 0x00C9
 #define E_CIRCUMFLEX  &uc 0x00EA 0x00CA
 
+#define I_ACUTE       &uc 0x00ED 0x00CD
+
 #define O_TILDE       &uc 0x00F5 0x00D5
 #define O_ACUTE       &uc 0x00F3 0x00D3
 #define O_CIRCUMFLEX  &uc 0x00F4 0x00D4

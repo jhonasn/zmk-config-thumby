@@ -1,3 +1,4 @@
+  # -S zmk-usb-logging \
 west build -p always -s zmk/app \
   -b nice_nano_v2 \
   -- \
