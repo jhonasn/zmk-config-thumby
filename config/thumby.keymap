@@ -5,6 +5,10 @@
 
 #include "thumby-unicode.dtsi"
 
+&uc {
+  default-mode = <UC_MODE_LINUX>;  // Default to Linux input system
+};
+
 / {
     swipe: swipe {
         compatible = "zmk,behavior-swipe";

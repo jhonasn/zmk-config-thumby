@@ -31,10 +31,10 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp BACKSLASH     /* down right */
             &kp SINGLE_QUOTE  /* down right long */
             /* Top-right */
-            C_CEDILLA     /* left */
-            O_ACUTE      /* left long */
-            O_TILDE      /* down */
-            O_CIRCUMFLEX /* down long */
+            &uc C_CEDILLA     /* left */
+            &uc O_ACUTE      /* left long */
+            &uc O_TILDE      /* down */
+            &uc O_CIRCUMFLEX /* down long */
             &kp C        /* down left */
             &kp AT_SIGN  /* down left long */
             /* Left */
@@ -60,9 +60,9 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp BACKSPACE         /* down */
             &kp T                 /* left */
             &kp RIGHT_PARENTHESIS /* left long */
-            E_ACUTE               /* up left */
+            &uc E_ACUTE               /* up left */
             &kp LEFT_BRACE        /* up left long */
-            E_CIRCUMFLEX          /* down left */
+            &uc E_CIRCUMFLEX          /* down left */
             &kp RIGHT_BRACE       /* down left long */
             /* Bottom-left */
             &kp SEMICOLON /* up */
@@ -78,15 +78,15 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp Y             /* right */
             &kp DOT           /* up left */
             &kp LESS_THAN     /* up left long */
-            I_ACUTE           /* up right */
+            &uc I_ACUTE           /* up right */
             &kp GREATER_THAN  /* up right long */
             /* Bottom-right */
-            A_TILDE       /* up */
-            A_CIRCUMFLEX  /* up long */
-            U_ACUTE       /* left */
-            A_ACUTE       /* left long */
+            &uc A_TILDE       /* up */
+            &uc A_CIRCUMFLEX  /* up long */
+            &uc U_ACUTE       /* left */
+            &uc A_ACUTE       /* left long */
             &kp U         /* up left */
-            A_GRAVE       /* up left long */
+            &uc A_GRAVE       /* up left long */
             /* Special */
             &bootloader
             &kp B/* &tog 0 */
@@ -124,12 +124,12 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &trans    /* down right */
             &trans    /* down right long */
             /* Top-right */
-            &trans /*mt LS(C_CEDILLA)     /* left */
-            &trans /*kp LS(O_ACUTE)       /* left long */
-            &trans /*kp LS(O_TILDE)       /* down */
-            &trans /*kp LS(O_CIRCUMFLEX)  /* down long */
-            &trans /*kp LS(C)             /* down left */
-            &trans /* down left long */
+            &uc C_CEDILLA_UPPER     /* left */
+            &uc O_ACUTE_UPPER       /* left long */
+            &uc O_TILDE_UPPER       /* down */
+            &uc O_CIRCUMFLEX_UPPER  /* down long */
+            &kp LS(C)               /* down left */
+            &trans                  /* down left long */
             /* Left */
             &trans      /* up */
             &trans      /* down */
@@ -149,14 +149,14 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp LS(J) /* left */
             &kp LS(X) /* up left */
             /* Right */
-            &tog 1/* up */
-            &trans/* down */
-            &kp LS(T)/* left */
-            &trans/* left long */
-            &trans /*mt LSHIFT E_ACUTE/* up left */
-            &trans                /* up left long */
-            &trans /*mt LSHIFT E_CIRCUMFLEX /* down left */
-            &trans/* down left long */
+            &tog 1                  /* up */
+            &tog 0                  /* down */
+            &kp LS(T)               /* left */
+            &trans                  /* left long */
+            &uc E_ACUTE_UPPER       /* up left */
+            &trans                  /* up left long */
+            &uc E_CIRCUMFLEX_UPPER  /* down left */
+            &trans                  /* down left long */
             /* Bottom-left */
             &trans /* up */
             &trans /* up long */
@@ -174,12 +174,12 @@ thumby_virtual_keymap: thumby_virtual_keymap {
             &kp LS(L) /* up right */
             &trans    /* up right long */
             /* Bottom-right */
-            &trans /*mt LSHIFT A_TILDE       /* up */
-            &trans /*mt LSHIFT A_CIRCUMFLEX  /* up long */
-            &trans /*mt LSHIFT U_ACUTE       /* left */
-            &trans /*mt LSHIFT A_ACUTE       /* left long */
-            &kp LS(U)         /* up left */
-            &trans /*mt LSHIFT A_GRAVE       /* up left long */
+            &uc A_TILDE_UPPER       /* up */
+            &uc A_CIRCUMFLEX_UPPER  /* up long */
+            &uc U_ACUTE_UPPER       /* left */
+            &uc A_ACUTE_UPPER       /* left long */
+            &kp LS(U)               /* up left */
+            &uc A_GRAVE_UPPER       /* up left long */
             /* Special */
             &bootloader
             &tog 0
