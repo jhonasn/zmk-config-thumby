@@ -175,3 +175,93 @@ num_layer {
           &trans      /* up left long */
     >;
 };
+
+/* TODO: To be defined */
+nav_layer {
+    display-name = "Navigation";
+    bindings = <
+          /* Taps */
+          &trans   /* top left */
+          &trans   /* top */
+          &trans   /* top right */
+          &trans   /* left */
+          &trans   /* center */
+          &trans   /* left */
+          &trans   /* bottom left */
+          &trans   /* bottom */
+          &trans   /* bottom right */
+          /* Top-left */
+          &trans      /* right */
+          &trans      /* right long */
+          &trans      /* down */
+          &trans      /* down long */
+          &trans      /* down right */
+          &trans      /* down right long */
+          /* Top */
+          &trans      /* left */
+          &trans      /* right */
+          &trans      /* down */
+          &trans      /* down long */
+          &trans      /* down left */
+          &trans      /* down left long */
+          &trans      /* down right */
+          &trans      /* down right long */
+          /* Top-right */
+          &trans      /* left */
+          &trans      /* left long */
+          &trans      /* down */
+          &trans      /* down long */
+          &trans      /* down left */
+          &trans      /* down left long */
+          /* Left */
+          &trans      /* up */
+          &trans      /* down */
+          &trans      /* right */
+          &trans      /* right long */
+          &trans      /* up right */
+          &trans      /* up right long */
+          &trans      /* down right */
+          &trans      /* down right long */
+          /* Center */
+          &trans      /* up */
+          &trans      /* up right */
+          &trans      /* right */
+          &trans      /* down right */
+          &trans  /* down */
+          &trans      /* down left */
+          &trans      /* left */
+          &trans      /* up left */
+          /* Right */
+          &trans      /* up */
+          &trans  /* down */
+          &trans      /* left */
+          &trans      /* left long */
+          &trans      /* up left */
+          &trans      /* up left long */
+          &trans      /* down left */
+          &trans      /* down left long */
+          /* Bottom-left */
+          &trans      /* up */
+          &trans      /* up long */
+          &trans      /* right */
+          &trans      /* right long */
+          &trans      /* up right */
+          &trans      /* up right long */
+          /* Bottom */
+          &trans      /* up */
+          &trans      /* up long */
+          &trans      /* left */
+          &trans      /* right */
+          &trans      /* up left */
+          &trans      /* up left long */
+          &trans      /* up right */
+          &trans      /* up right long */
+          /* Bottom-right */
+          &trans      /* up */
+          &trans      /* up long */
+          &trans      /* left */
+          &trans      /* left long */
+          &trans      /* up left */
+          &trans      /* up left long */
+    >;
+};

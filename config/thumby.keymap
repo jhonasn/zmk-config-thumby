@@ -10,11 +10,6 @@
     default-mode = <UC_MODE_LINUX>;
 };
 
-/* &sk { */
-/*     release-after-ms = <1000>; */
-/*     quick-release; */
-/* }; */
-
 
 / {
     gestures: gestures {
@@ -33,11 +28,15 @@
         };
         number_layer {
             path = <BOTTOM_KEY CENTER_KEY BOTTOM_KEY>;
-            bindings = <&to 2>;
+            bindings = <&to 1>;
         };
         navigation_layer {
             path = <RIGHT_KEY CENTER_KEY RIGHT_KEY>;
-            bindings = <&to 3>;
+            bindings = <&to 2>;
+        };
+        caps_toggle {
+            path = <RIGHT_KEY TOP_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY>;
+            bindings = <&kt LSHIFT>;
         };
         control {
             path = <TOP_LEFT_KEY LEFT_KEY TOP_LEFT_KEY>;
