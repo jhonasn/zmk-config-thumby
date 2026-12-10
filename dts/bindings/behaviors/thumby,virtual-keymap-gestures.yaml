@@ -1,11 +1,5 @@
-description: Thumby special gestures
-
+description: Thumby custom path gestures
 compatible: "thumby,virtual-keymap-gestures"
-
-properties:
-  count:
-    type: int
-    required: true
 
 child-binding:
   properties:

@@ -1,4 +1,6 @@
-config ZMK_BEHAVIOR_SWIPE
+config THUMBY_KSCAN_GESTURE
     bool
     default y
-    depends on DT_HAS_ZMK_BEHAVIOR_SWIPE_ENABLED
+    depends on DT_HAS_THUMBY_KSCAN_GESTURE_ENABLED
+    select GPIO
+    select KSCAN

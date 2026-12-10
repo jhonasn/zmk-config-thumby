@@ -1,61 +1,64 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/behaviors/thumby.h>
+#include "../include/thumby.h"
 #include <behaviors/unicode.dtsi>
 
 #include "thumby-unicode.dtsi"
 
+
 &uc {
-  default-mode = <UC_MODE_LINUX>;  // Default to Linux input system
+    default-mode = <UC_MODE_LINUX>;
 };
 
-&sk {
-    release-after-ms = <1000>;
-    quick-release;
-};
+/* &sk { */
+/*     release-after-ms = <1000>; */
+/*     quick-release; */
+/* }; */
+
 
 / {
-    swipe: swipe {
-        compatible = "zmk,behavior-swipe";
-        #binding-cells = <0>;
-        transition-debounce-ms = <30>;
-        swipe-timeout-ms = <200>;
-
-        #include "thumby-gestures.dtsi"
+    gestures: gestures {
+        compatible = "thumby,virtual-keymap-gestures";
+        bootloader {
+            path = <
+                TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY
+                RIGHT_KEY BOTTOM_RIGHT_KEY BOTTOM_KEY
+                BOTTOM_LEFT_KEY LEFT_KEY TOP_LEFT_KEY
+            >;
+            bindings = <&bootloader>;
+        };
+        base_layer {
+            path = <TOP_KEY CENTER_KEY TOP_KEY>;
+            bindings = <&to 0>;
+        };
+        number_layer {
+            path = <BOTTOM_KEY CENTER_KEY BOTTOM_KEY>;
+            bindings = <&to 2>;
+        };
+        navigation_layer {
+            path = <RIGHT_KEY CENTER_KEY RIGHT_KEY>;
+            bindings = <&to 3>;
+        };
+        control {
+            path = <TOP_LEFT_KEY LEFT_KEY TOP_LEFT_KEY>;
+            bindings = <&sk LCTRL>;
+        };
+        meta {
+            path = <TOP_RIGHT_KEY RIGHT_KEY TOP_RIGHT_KEY>;
+            bindings = <&sk LGUI>;
+        };
+        shift {
+            path = <BOTTOM_LEFT_KEY LEFT_KEY BOTTOM_LEFT_KEY>;
+            bindings = <&sk LSHIFT>;
+        };
+        alt {
+            path = <BOTTOM_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY>;
+            bindings = <&sk LALT>;
+        };
     };
-
-    #include "thumby-virtual-keymap.dtsi"
 
     keymap {
         compatible = "zmk,keymap";
-
-        default_layer {
-            display-name = "Base";
-            bindings = <
-                &swipe &swipe &swipe &swipe
-            >;
-        };
-
-        /* for testing */
-        /* default_layer { */
-        /*     display-name = "Base"; */
-        /*     bindings = < */
-        /*         &kp N &kp O &kp S &kp A */
-        /*     >; */
-        /* }; */
-
-        num_layer {
-            display-name = "Number";
-            bindings = <
-                &swipe &swipe &swipe &swipe
-            >;
-        };
-
-        shift_layer {
-            display-name = "Shift";
-            bindings = <
-                &swipe &swipe &swipe &swipe
-            >;
-        };
+        #include "thumby-virtual-keymap.dtsi"
     };
 };

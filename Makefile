@@ -4,7 +4,7 @@ SHIELD ?= thumby
 BUILD_DIR := build
 CONFIG_DIR := $(CURDIR)/config
 
-.PHONY: flash send build clean firmware pristine source complete
+.PHONY: flash send build clean firmware pristine move back
 
 build:
 	west build -s zmk/app \
@@ -30,11 +30,10 @@ send:
 
 flash: build send
 
-pristine:
-	west build -t pristine -d $(BUILD_DIR)
+pristine: clean build
 
-clean: pristine
-	rm -f thumby.uf2
+clean:
+	rm -rf $(BUILD_DIR)
 
 move:
 	mv ~/Projects/zmk-config-thumby/build ~/Projects/zmk/

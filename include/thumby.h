@@ -17,7 +17,7 @@
 #define BOTTOM_KEY       7
 #define BOTTOM_RIGHT_KEY 8
 
-/* Position taps: 0-8 */
+/* Position taps */
 #define TOP_LEFT_TAP     0
 #define TOP_TAP          1
 #define TOP_RIGHT_TAP    2
@@ -29,11 +29,11 @@
 #define BOTTOM_RIGHT_TAP 8
 
 /* Top-left: 9-14 */
-#define TOP_LEFT_SWIPE_RIGHT           9
-#define TOP_LEFT_SWIPE_RIGHT_LONG     10
-#define TOP_LEFT_SWIPE_DOWN           11
-#define TOP_LEFT_SWIPE_DOWN_LONG      12
-#define TOP_LEFT_SWIPE_DOWN_RIGHT     13
+#define TOP_LEFT_SWIPE_RIGHT            9
+#define TOP_LEFT_SWIPE_RIGHT_LONG      10
+#define TOP_LEFT_SWIPE_DOWN            11
+#define TOP_LEFT_SWIPE_DOWN_LONG       12
+#define TOP_LEFT_SWIPE_DOWN_RIGHT      13
 #define TOP_LEFT_SWIPE_DOWN_RIGHT_LONG 14
 
 /* Top: 15-22 */
@@ -47,12 +47,12 @@
 #define TOP_SWIPE_DOWN_RIGHT_LONG      22
 
 /* Top-right: 23-28 */
-#define TOP_RIGHT_SWIPE_LEFT           23
-#define TOP_RIGHT_SWIPE_LEFT_LONG      24
-#define TOP_RIGHT_SWIPE_DOWN           25
-#define TOP_RIGHT_SWIPE_DOWN_LONG      26
-#define TOP_RIGHT_SWIPE_DOWN_LEFT      27
-#define TOP_RIGHT_SWIPE_DOWN_LEFT_LONG 28
+#define TOP_RIGHT_SWIPE_LEFT            23
+#define TOP_RIGHT_SWIPE_LEFT_LONG       24
+#define TOP_RIGHT_SWIPE_DOWN            25
+#define TOP_RIGHT_SWIPE_DOWN_LONG       26
+#define TOP_RIGHT_SWIPE_DOWN_LEFT       27
+#define TOP_RIGHT_SWIPE_DOWN_LEFT_LONG  28
 
 /* Left: 29-36 */
 #define LEFT_SWIPE_UP                  29
@@ -110,4 +110,4 @@
 #define BOTTOM_RIGHT_SWIPE_UP_LEFT     71
 #define BOTTOM_RIGHT_SWIPE_UP_LEFT_LONG 72
 
-#define THUMBY_GESTURE_COUNT          73
+#define THUMBY_GESTURE_COUNT 73
