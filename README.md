@@ -1,6 +1,14 @@
 # Thumby: 4 keys swiping gestures keyboard powered by ZMK
 
-With only 4 keys we map them to 73 default keys!  
+With only 4 keys we map them to **73** default keys!  
+
+![Keyboard layout](assets/keyboard-layout.png)
+
+- **red**: physical key
+- **light** red: virtual tap key (combo like)
+- **white**: short swipe
+- **blue**: long swipe
+
 This is done by combining **64** swiping gestures and 9 tapping keys in a virtual 3x3 grid  
 Another special gestures can be mapped and layers, holds, tap-dance, etc can be used to expand this keyboard actions even more.  
 The inspiration of the gestures come from [Thumb key android keyboard](https://github.com/dessalines/thumb-key) and [Ben Vallack 5 keys keyboard](https://youtu.be/S8INv2Q9GbA).
