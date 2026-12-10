@@ -36,14 +36,14 @@ pristine:
 clean: pristine
 	rm -f thumby.uf2
 
-source:
+move:
 	mv ~/Projects/zmk-config-thumby/build ~/Projects/zmk/
 	mv ~/Projects/zmk-config-thumby/modules ~/Projects/zmk/
 	mv ~/Projects/zmk-config-thumby/zephyr ~/Projects/zmk/
 	mv ~/Projects/zmk-config-thumby/zmk ~/Projects/zmk/
 	mv ~/Projects/zmk-config-thumby/zmk-unicode ~/Projects/zmk/
 
-complete:
+back:
 	mv ~/Projects/zmk/build/ ~/Projects/zmk-config-thumby/
 	mv ~/Projects/zmk/modules/ ~/Projects/zmk-config-thumby/
 	mv ~/Projects/zmk/zephyr/ ~/Projects/zmk-config-thumby/
