@@ -14,15 +14,15 @@ base_layer {
           /* Top-left */
           &kp EQUAL             /* right */
           &kp PLUS              /* right long */
-          &kp AMPERSAND         /* down */
-          &kp DOLLAR            /* down long */
+          &td_ampersand_esc     /* down */
+          &mt LC(X) DOLLAR      /* down long */
           &kp V                 /* down right */
           &kp HASH              /* down right long */
           /* Top */
           &kp QUESTION          /* left */
           &kp EXCLAMATION       /* right */
-          &kp H                 /* down */
-          &kp STAR              /* down long */
+          &mt LC(A) H           /* down */
+          &mt LC(Z) STAR        /* down long */
           &kp SLASH             /* down left */
           &kp DOUBLE_QUOTES     /* down left long */
           &kp BACKSLASH         /* down right */
@@ -30,7 +30,7 @@ base_layer {
           /* Top-right */
           &uc C_CEDILLA         /* left */
           &uc O_ACUTE           /* left long */
-          &uc O_TILDE           /* down */
+          &td_o_tab             /* down */
           &uc O_CIRCUMFLEX      /* down long */
           &kp C                 /* down left */
           &kp AT_SIGN           /* down left long */
@@ -41,17 +41,17 @@ base_layer {
           &kp LEFT_PARENTHESIS  /* right long */
           &kp PERCENT           /* up right */
           &kp LEFT_BRACE        /* up right long */
-          &kp UNDERSCORE        /* down right */
+          &td_under_delete      /* down right */
           &kp LEFT_BRACKET      /* down right long */
           /* Center */
-          &kp W                 /* up */
-          &kp F                 /* up right */
-          &kp B                 /* right */
-          &kp Q                 /* down right */
-          &mt N0 K              /* down */
-          &kp Z                 /* down left */
-          &kp J                 /* left */
-          &kp X                 /* up left */
+          &td_up                /* up */
+          &td_f_page_up         /* up right */
+          &td_right             /* right */
+          &td_q_page_down       /* down right */
+          &td_down              /* down */
+          &td_z_end             /* down left */
+          &td_left              /* left */
+          &td_x_home            /* up left */
           /* Right */
           &sk LSHIFT            /* up */
           &kp SPACE             /* down */
@@ -62,21 +62,21 @@ base_layer {
           &uc E_CIRCUMFLEX      /* down left */
           &kp RIGHT_BRACKET     /* down left long */
           /* Bottom-left */
-          &kp SEMICOLON         /* up */
+          &mt C_VOL_UP SEMICOLON/* up */
           &kp TILDE             /* up long */
-          &kp COLON             /* right */
-          &kp CARET             /* right long */
+          &mt C_VOL_DN COLON    /* right */
+          &mt C_MUTE CARET      /* right long */
           &kp L                 /* up right */
           &kp PIPE              /* up right long */
           /* Bottom */
           &kp G                 /* up */
-          &kp MINUS             /* up long */
+          &mt C_PP MINUS        /* up long */
           &kp COMMA             /* left */
           &kp Y                 /* right */
           &kp DOT               /* up left */
-          &kp LESS_THAN         /* up left long */
+          &mt C_PREV LESS_THAN  /* up left long */
           &uc I_ACUTE           /* up right */
-          &kp GREATER_THAN      /* up right long */
+          &mt C_NEXT GT         /* up right long */
           /* Bottom-right */
           &uc A_TILDE           /* up */
           &uc A_CIRCUMFLEX      /* up long */
@@ -227,13 +227,13 @@ nav_layer {
           &trans      /* up right */
           &trans      /* right */
           &trans      /* down right */
-          &trans  /* down */
+          &trans      /* down */
           &trans      /* down left */
           &trans      /* left */
           &trans      /* up left */
           /* Right */
           &trans      /* up */
-          &trans  /* down */
+          &trans      /* down */
           &trans      /* left */
           &trans      /* left long */
           &trans      /* up left */

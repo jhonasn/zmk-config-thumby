@@ -55,6 +55,86 @@
             bindings = <&sk LALT>;
         };
     };
+    behaviors {
+        o_tilde: o_tilde {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&uc O_TILDE>;
+        };
+        mt_o_tilde: mod_tap_o_tilde {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&o_tilde>;
+            tapping-term-ms = <300>;
+            flavor = "balanced";
+        };
+        td_left: tap_dance_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp J>, <&kp LEFT>;
+        };
+        td_right: tap_dance_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp B>, <&kp RIGHT>;
+        };
+        td_up: tap_dance_up {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp W>, <&kp UP>;
+        };
+        td_down: tap_dance_down {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&mt N0 K>, <&kp DOWN>;
+        };
+        td_under_delete: tap_dance_delete {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp UNDERSCORE>, <&kp DELETE>;
+        };
+        td_o_tab: tap_dance_tab {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&mt_o_tilde LC(V) 0>, <&kp TAB>;
+        };
+        td_ampersand_esc: tap_dance_escape {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&mt LC(C) AMPERSAND>, <&kp ESCAPE>;
+        };
+        td_x_home: tap_dance_home {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp X>, <&kp HOME>;
+        };
+        td_z_end: tap_dance_end {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp Z>, <&kp END>;
+        };
+        td_f_page_up: tap_dance_page_up {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp F>, <&kp PAGE_UP>;
+        };
+        td_q_page_down: tap_dance_page_down {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&kp Q>, <&kp PAGE_DOWN>;
+        };
+    };
 
     keymap {
         compatible = "zmk,keymap";
