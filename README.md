@@ -5,7 +5,7 @@ With only 4 keys we map them to **73** default keys!
 ![Keyboard layout](assets/keyboard-layout.png)
 
 - **red**: physical key
-- **light** red: virtual tap key (combo like)
+- **yellow**: virtual tap key (combo like)
 - **white**: short swipe
 - **blue**: long swipe
 
@@ -124,12 +124,3 @@ And the same pattern apply to others combining swipe directions:
  - Right / E can swipe to up, down and left
 
 Now adding all of those gestures + our 9 taps we have 73 virtual keys without counting to hold.
-
-We have those 3 integrated "layers" into swipe.c (base, shifted and numeric) and I want to remove them from there to make a keyboard of 73 virtual keys, that way can
-configure layers, holds and tap dance from ZMK without implementing myself and
-make swipe.c much more reduced and concise.
-I want to still be able to create another long gestures like the gesture_bootloader.
-Can we do that?
-
-That way the gestures, physical and virtual keys can be swapped with no problem
-in ZMK layers.
