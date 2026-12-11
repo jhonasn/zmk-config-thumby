@@ -19,6 +19,10 @@ properties:
     type: int
     default: 2
 
+  direct-layers:
+    type: array
+    required: true
+
 child-binding:
   properties:
     key-id:

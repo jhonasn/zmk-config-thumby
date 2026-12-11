@@ -1,3 +1,7 @@
+
+
+
+
 #define DT_DRV_COMPAT thumby_kscan_gesture
 
 #include <string.h>
@@ -43,12 +47,19 @@ struct kscan_thumby_config {
     uint16_t gesture_count;
     const struct custom_gesture_def *custom_gestures;
     uint16_t custom_gesture_count;
+    const uint8_t *direct_layers;
+    uint8_t direct_layer_count;
 };
 
 enum output_type {
     OUTPUT_NONE,
     OUTPUT_DEFAULT,
     OUTPUT_CUSTOM,
+};
+
+enum scanner_mode {
+    SCANNER_GESTURE,
+    SCANNER_DIRECT,
 };
 
 struct kscan_thumby_data {
@@ -67,9 +78,14 @@ struct kscan_thumby_data {
     struct k_work_delayable scan_work;
     struct k_work_delayable transition_work;
     struct k_work_delayable hold_work;
+    enum scanner_mode mode;
+    bool direct_pending;
 };
 
 #define PATH_ENTRY(node, prop, idx) \
+    DT_PROP_BY_IDX(node, prop, idx),
+
+#define DIRECT_LAYER_ENTRY(node, prop, idx) \
     DT_PROP_BY_IDX(node, prop, idx),
 
 #define DEFAULT_GESTURE_ENTRY(node) { \
@@ -108,6 +124,15 @@ static int position_from_mask(uint8_t mask) {
         }
     }
     return -1;
+}
+
+static bool is_direct_layer(const struct kscan_thumby_config *cfg, uint8_t layer) {
+    for (int i = 0; i < cfg->direct_layer_count; i++) {
+        if (cfg->direct_layers[i] == layer) {
+            return true;
+        }
+    }
+    return false;
 }
 
 static void reset_path(struct kscan_thumby_data *data) {
@@ -184,6 +209,19 @@ static void release_output(struct kscan_thumby_data *data) {
     }
     data->output_active = false;
     data->output_type = OUTPUT_NONE;
+}
+
+static void release_direct_keys(struct kscan_thumby_data *data) {
+    if (data->callback) {
+        for (int i = 0; i < NUM_PHYSICAL_KEYS; i++) {
+            if (data->stable_mask & BIT(i)) {
+                data->callback(data->dev, 0, i, false);
+            }
+        }
+    }
+    data->stable_mask = 0;
+    data->pending_mask = 0;
+    data->direct_pending = false;
 }
 
 static void emit_default(
@@ -291,13 +329,28 @@ static void hold_handler(struct k_work *work) {
 }
 
 static void transition_handler(struct k_work *work) {
-    struct k_work_delayable *dwork =
-        k_work_delayable_from_work(work);
-    struct kscan_thumby_data *data =
-        CONTAINER_OF(dwork, struct kscan_thumby_data, transition_work);
+    struct k_work_delayable *dwork = k_work_delayable_from_work(work);
+    struct kscan_thumby_data *data = CONTAINER_OF(dwork, struct kscan_thumby_data, transition_work);
+    if (data->mode == SCANNER_DIRECT) {
+        if (!data->enabled || !data->direct_pending || data->raw_mask != data->pending_mask) {
+            return;
+        }
+        uint8_t previous = data->stable_mask;
+        uint8_t current = data->pending_mask;
+        data->stable_mask = current;
+        data->pending_mask = 0;
+        data->direct_pending = false;
+        for (int i = 0; i < NUM_PHYSICAL_KEYS; i++) {
+            bool was_pressed = (previous & BIT(i)) != 0;
+            bool is_pressed = (current & BIT(i)) != 0;
+            if (was_pressed != is_pressed && data->callback) {
+                data->callback(data->dev, 0, i, is_pressed);
+            }
+        }
+        return;
+    }
     const struct kscan_thumby_config *cfg = data->dev->config;
-    if (!data->enabled || data->pending_mask == 0 ||
-        data->raw_mask != data->pending_mask) {
+    if (!data->enabled || data->pending_mask == 0 || data->raw_mask != data->pending_mask) {
         return;
     }
     data->stable_mask = data->pending_mask;
@@ -310,10 +363,7 @@ static void transition_handler(struct k_work *work) {
         append_position(data, position);
     }
     if (data->path_len > 0) {
-        k_work_reschedule(
-            &data->hold_work,
-            K_MSEC(cfg->gesture_hold_timeout_ms)
-        );
+        k_work_reschedule(&data->hold_work, K_MSEC(cfg->gesture_hold_timeout_ms));
     }
 }
 
@@ -329,13 +379,27 @@ static void finish_gesture(struct kscan_thumby_data *data) {
 }
 
 static void scan_handler(struct k_work *work) {
-    struct k_work_delayable *dwork =
-        k_work_delayable_from_work(work);
-    struct kscan_thumby_data *data =
-        CONTAINER_OF(dwork, struct kscan_thumby_data, scan_work);
+    struct k_work_delayable *dwork = k_work_delayable_from_work(work);
+    struct kscan_thumby_data *data = CONTAINER_OF(dwork, struct kscan_thumby_data, scan_work);
     const struct kscan_thumby_config *cfg = data->dev->config;
     if (!data->enabled || !data->callback) {
         return;
+    }
+    enum scanner_mode new_mode = is_direct_layer(cfg, zmk_keymap_highest_layer_active()) ? SCANNER_DIRECT : SCANNER_GESTURE;
+    if (new_mode != data->mode) {
+        k_work_cancel_delayable(&data->transition_work);
+        k_work_cancel_delayable(&data->hold_work);
+        if (data->mode == SCANNER_DIRECT) {
+            release_direct_keys(data);
+        } else {
+            release_output(data);
+            reset_path(data);
+        }
+        data->raw_mask = 0;
+        data->stable_mask = 0;
+        data->pending_mask = 0;
+        data->direct_pending = false;
+        data->mode = new_mode;
     }
     bool read_error = false;
     uint8_t mask = 0;
@@ -352,17 +416,28 @@ static void scan_handler(struct k_work *work) {
     }
     if (read_error) {
         if (data->enabled) {
-            k_work_reschedule(
-                &data->scan_work,
-                K_MSEC(cfg->scan_interval_ms)
-            );
+            k_work_reschedule(&data->scan_work, K_MSEC(cfg->scan_interval_ms));
         }
         return;
     }
     data->raw_mask = mask;
+    if (data->mode == SCANNER_DIRECT) {
+        if (mask == data->stable_mask) {
+            k_work_cancel_delayable(&data->transition_work);
+            data->pending_mask = 0;
+            data->direct_pending = false;
+        } else if (!data->direct_pending || mask != data->pending_mask) {
+            data->pending_mask = mask;
+            data->direct_pending = true;
+            k_work_reschedule(&data->transition_work, K_MSEC(cfg->transition_debounce_ms));
+        }
+        if (data->enabled) {
+            k_work_reschedule(&data->scan_work, K_MSEC(cfg->scan_interval_ms));
+        }
+        return;
+    }
     if (mask == 0) {
-        if (data->stable_mask != 0 || data->path_len > 0 ||
-            data->output_active || data->pending_mask != 0) {
+        if (data->stable_mask != 0 || data->path_len > 0 || data->output_active || data->pending_mask != 0) {
             finish_gesture(data);
         } else {
             k_work_cancel_delayable(&data->transition_work);
@@ -374,26 +449,17 @@ static void scan_handler(struct k_work *work) {
         k_work_cancel_delayable(&data->transition_work);
         data->pending_mask = 0;
         if (transition_was_pending && data->path_len > 0) {
-            k_work_reschedule(
-                &data->hold_work,
-                K_MSEC(cfg->gesture_hold_timeout_ms)
-            );
+            k_work_reschedule(&data->hold_work, K_MSEC(cfg->gesture_hold_timeout_ms));
         }
     } else {
-      k_work_cancel_delayable(&data->hold_work);
-      if (mask != data->pending_mask) {
-          data->pending_mask = mask;
-          k_work_reschedule(
-              &data->transition_work,
-              K_MSEC(cfg->transition_debounce_ms)
-          );
-      }
+        k_work_cancel_delayable(&data->hold_work);
+        if (mask != data->pending_mask) {
+            data->pending_mask = mask;
+            k_work_reschedule(&data->transition_work, K_MSEC(cfg->transition_debounce_ms));
+        }
     }
     if (data->enabled) {
-        k_work_reschedule(
-            &data->scan_work,
-            K_MSEC(cfg->scan_interval_ms)
-        );
+        k_work_reschedule(&data->scan_work, K_MSEC(cfg->scan_interval_ms));
     }
 }
 
@@ -430,6 +496,8 @@ static int kscan_thumby_enable(const struct device *dev) {
     data->output_active = false;
     data->output_type = OUTPUT_NONE;
     data->enabled = true;
+    data->mode = SCANNER_GESTURE;
+    data->direct_pending = false;
     k_work_schedule(&data->scan_work, K_NO_WAIT);
     LOG_INF("Thumby scanner enabled");
     return 0;
@@ -441,8 +509,16 @@ static int kscan_thumby_disable(const struct device *dev) {
     k_work_cancel_delayable(&data->scan_work);
     k_work_cancel_delayable(&data->transition_work);
     k_work_cancel_delayable(&data->hold_work);
-    release_output(data);
+    if (data->mode == SCANNER_DIRECT) {
+        release_direct_keys(data);
+    } else {
+        release_output(data);
+    }
     reset_path(data);
+    data->raw_mask = 0;
+    data->stable_mask = 0;
+    data->pending_mask = 0;
+    data->direct_pending = false;
     return 0;
 }
 
@@ -463,6 +539,8 @@ static int kscan_thumby_init(const struct device *dev) {
     data->enabled = false;
     data->output_active = false;
     data->output_type = OUTPUT_NONE;
+    data->mode = SCANNER_GESTURE;
+    data->direct_pending = false;
     k_work_init_delayable(&data->scan_work, scan_handler);
     k_work_init_delayable(&data->transition_work, transition_handler);
     k_work_init_delayable(&data->hold_work, hold_handler);
@@ -475,6 +553,9 @@ static int kscan_thumby_init(const struct device *dev) {
     }; \
     static const struct custom_gesture_def custom_gestures_##n[] = { \
         DT_FOREACH_CHILD(DT_NODELABEL(gestures), CUSTOM_GESTURE_ENTRY) \
+    }; \
+    static const uint8_t direct_layers_##n[] = { \
+        DT_FOREACH_PROP_ELEM(DT_DRV_INST(n), direct_layers, DIRECT_LAYER_ENTRY) \
     }; \
     static struct kscan_thumby_data data_##n; \
     static const struct kscan_thumby_config config_##n = { \
@@ -491,6 +572,8 @@ static int kscan_thumby_init(const struct device *dev) {
         .gesture_count = ARRAY_SIZE(gestures_##n), \
         .custom_gestures = custom_gestures_##n, \
         .custom_gesture_count = ARRAY_SIZE(custom_gestures_##n), \
+        .direct_layers = direct_layers_##n, \
+        .direct_layer_count = ARRAY_SIZE(direct_layers_##n), \
     }; \
     DEVICE_DT_INST_DEFINE( \
         n, \

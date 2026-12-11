@@ -30,10 +30,10 @@ send:
 
 flash: build send
 
-pristine: clean build
-
-clean:
+clear:
 	rm -rf $(BUILD_DIR)
+
+clean: clear build
 
 move:
 	mv ~/Projects/zmk-config-thumby/build ~/Projects/zmk/

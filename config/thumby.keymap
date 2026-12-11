@@ -1,3 +1,7 @@
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1500  // default: 600
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 20    // default: 10
+
+#include <dt-bindings/zmk/pointing.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include "../include/thumby.h"
@@ -34,6 +38,10 @@
             path = <RIGHT_KEY CENTER_KEY RIGHT_KEY>;
             bindings = <&to 2>;
         };
+        mouse_layer {
+            path = <LEFT_KEY CENTER_KEY LEFT_KEY>;
+            bindings = <&to 3>;
+        };
         caps_toggle {
             path = <RIGHT_KEY TOP_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY>;
             bindings = <&kt LSHIFT>;
@@ -55,6 +63,7 @@
             bindings = <&sk LALT>;
         };
     };
+
     behaviors {
         o_tilde: o_tilde {
             compatible = "zmk,behavior-macro";
@@ -134,10 +143,59 @@
             tapping-term-ms = <300>;
             bindings = <&kp Q>, <&kp PAGE_DOWN>;
         };
+        td_base_layer: tap_dance_base_layer {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&mkp MCLK>, <&to 0>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+        combo_mouse_up {
+            timeout-ms = <50>;
+            key-positions = <0 1>;
+            bindings = <&mmv MOVE_UP>;
+        };
+        combo_mouse_down {
+            timeout-ms = <50>;
+            key-positions = <2 3>;
+            bindings = <&mmv MOVE_DOWN>;
+        };
+        combo_mouse_left {
+            timeout-ms = <50>;
+            key-positions = <0 2>;
+            bindings = <&mmv MOVE_LEFT>;
+        };
+        combo_mouse_right {
+            timeout-ms = <50>;
+            key-positions = <1 3>;
+            bindings = <&mmv MOVE_RIGHT>;
+        };
+        combo_mouse_middle_click {
+            timeout-ms = <50>;
+            key-positions = <0 1 2 3>;
+            bindings = <&td_base_layer>;
+        };
     };
 
     keymap {
         compatible = "zmk,keymap";
         #include "thumby-virtual-keymap.dtsi"
+
+        mouse_layer {
+            display-name = "Base";
+            bindings = <
+                  /* Taps */
+                  &mkp LCLK       /* top left */
+                  &mkp RCLK       /* top right */
+                  &msc SCRL_DOWN  /* bottom left */
+                  &msc SCRL_UP    /* bottom right */
+                  /* &msc SCRL_LEFT */
+                  /* &msc SCRL_RIGHT */
+              >;
+        };
+
     };
 };
