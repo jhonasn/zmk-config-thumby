@@ -135,7 +135,7 @@ They will not go in the keymap swipes, but externally, like zmk combos but witho
 
 / {
     gestures: gestures {
-        compatible = "thumby,virtual-keymap-gestures";
+        compatible = "thumby,custom-gestures";
         bootloader {
             path = <
                 TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY
@@ -180,7 +180,7 @@ In the direct mode none of the gestures will work, not even the custom ones, so 
 ...
     keymap {
         compatible = "zmk,keymap";
-        #include "thumby-virtual-keymap.dtsi"
+        #include "thumby-layers-keymap.dtsi"
 
         mouse_layer {
             display-name = "Base";
