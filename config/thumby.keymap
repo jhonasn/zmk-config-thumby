@@ -1,14 +1,14 @@
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1500  // default: 600
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 20    // default: 10
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1500
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 20
 
-#include <dt-bindings/zmk/pointing.h>
 #include <behaviors.dtsi>
-#include <dt-bindings/zmk/keys.h>
-#include "../include/thumby.h"
 #include <behaviors/unicode.dtsi>
+#include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
-
+#include <dt-bindings/zmk/pointing.h>
+#include "../include/thumby-keys.h"
 #include "thumby-unicode.dtsi"
+
 
 
 &uc {
@@ -18,7 +18,7 @@
 
 / {
     gestures: gestures {
-        compatible = "thumby,virtual-keymap-gestures";
+        compatible = "thumby,custom-gestures";
         bootloader {
             path = <
                 TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY
@@ -208,7 +208,7 @@
 
     keymap {
         compatible = "zmk,keymap";
-        #include "thumby-virtual-keymap.dtsi"
+        #include "thumby-layers-keymap.dtsi"
 
         mouse_layer {
             display-name = "Base";

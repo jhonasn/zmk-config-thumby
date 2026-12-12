@@ -1,5 +1,5 @@
 description: Thumby custom path gestures
-compatible: "thumby,virtual-keymap-gestures"
+compatible: "thumby,custom-gestures"
 
 child-binding:
   properties:

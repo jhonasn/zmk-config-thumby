@@ -1,7 +1,3 @@
-
-
-
-
 #define DT_DRV_COMPAT thumby_kscan_gesture
 
 #include <string.h>
@@ -18,7 +14,7 @@
 #include <drivers/behavior.h>
 #include <zmk/behavior.h>
 #include <zmk/keymap.h>
-#include <thumby.h>
+#include <thumby-keys.h>
 
 LOG_MODULE_REGISTER(kscan_thumby, CONFIG_ZMK_LOG_LEVEL);
 

@@ -131,7 +131,7 @@ We have 73 default swipe gestures as 73 keys in our keymap, but you could want s
 They will not go in the keymap swipes, but externally, like zmk combos but without needing to reference in the keys, the custom gestures work in any layer.
 
 ```c
-#include "../include/thumby.h"
+#include "../include/thumby-keys.h"
 
 / {
     gestures: gestures {
