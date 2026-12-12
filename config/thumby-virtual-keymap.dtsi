@@ -96,7 +96,7 @@ num_layer {
           &mt F3 N3   /* top right */
           &mt F4 N4   /* left */
           &mt F5 N5   /* center */
-          &mt F6 N6   /* left */
+          &mt F6 N6   /* right */
           &mt F7 N7   /* bottom left */
           &mt F8 N8   /* bottom */
           &mt F9 N9   /* bottom right */
@@ -176,20 +176,19 @@ num_layer {
     >;
 };
 
-/* TODO: To be defined */
 nav_layer {
     display-name = "Navigation";
     bindings = <
           /* Taps */
-          &trans   /* top left */
-          &trans   /* top */
-          &trans   /* top right */
-          &trans   /* left */
-          &trans   /* center */
-          &trans   /* left */
-          &trans   /* bottom left */
-          &trans   /* bottom */
-          &trans   /* bottom right */
+          &kp ESCAPE      /* top left */
+          &kp UP          /* top */
+          &kp K_REFRESH   /* top right */
+          &kp LEFT   /* left */
+          &mt C_PP ENTER  /* center */
+          &kp RIGHT  /* right */
+          &kp K_BACK      /* bottom left */
+          &kp DOWN        /* bottom */
+          &kp K_FORWARD   /* bottom right */
           /* Top-left */
           &trans      /* right */
           &trans      /* right long */
@@ -225,11 +224,11 @@ nav_layer {
           /* Center */
           &trans      /* up */
           &trans      /* up right */
-          &trans      /* right */
+          &kp C_RW    /* right */
           &trans      /* down right */
           &trans      /* down */
           &trans      /* down left */
-          &trans      /* left */
+          &kp C_FF    /* left */
           &trans      /* up left */
           /* Right */
           &trans      /* up */
@@ -263,5 +262,21 @@ nav_layer {
           &trans      /* left long */
           &trans      /* up left */
           &trans      /* up left long */
+    >;
+};
+
+bluetooth_layer {
+    display-name = "Bluetooth";
+    bindings = <
+          /* Taps */
+          &mt_bt_profile 0 0  /* top left */
+          &bt BT_CLR          /* top */
+          &mt_bt_profile 1 1  /* top right */
+          &trans              /* left */
+          &mt_bt_profile 4 4  /* center */ /* 5 slots by default */
+          &trans              /* right */
+          &mt_bt_profile 2 2  /* bottom left */
+          &bt BT_CLR_ALL      /* bottom */
+          &mt_bt_profile 3 3  /* bottom right */
     >;
 };

@@ -6,6 +6,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include "../include/thumby.h"
 #include <behaviors/unicode.dtsi>
+#include <dt-bindings/zmk/bt.h>
 
 #include "thumby-unicode.dtsi"
 
@@ -38,9 +39,13 @@
             path = <RIGHT_KEY CENTER_KEY RIGHT_KEY>;
             bindings = <&to 2>;
         };
+        bluetooth_layer {
+            path = <TOP_RIGHT_KEY TOP_KEY TOP_RIGHT_KEY TOP_KEY>;
+            bindings = <&to 3>;
+        };
         mouse_layer {
             path = <LEFT_KEY CENTER_KEY LEFT_KEY>;
-            bindings = <&to 3>;
+            bindings = <&to 4>;
         };
         caps_toggle {
             path = <RIGHT_KEY TOP_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY>;
@@ -70,12 +75,33 @@
             #binding-cells = <0>;
             bindings = <&uc O_TILDE>;
         };
+        bt_disconnect: bt_disconnect {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings =
+                <&macro_param_1to2>,
+                <&bt BT_DISC 0>;
+        };
+        bt_select: bt_select {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings =
+                <&macro_param_1to2>,
+                <&bt BT_SEL 0>;
+        };
         mt_o_tilde: mod_tap_o_tilde {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&o_tilde>;
             tapping-term-ms = <300>;
             flavor = "balanced";
+        };
+        mt_bt_profile: mod_tap_bluetooth_profile {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <300>;
+            bindings = <&bt_disconnect>, <&bt_select>;
         };
         td_left: tap_dance_left {
             compatible = "zmk,behavior-tap-dance";
