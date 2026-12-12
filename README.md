@@ -124,3 +124,75 @@ And the same pattern apply to others combining swipe directions:
  - Right / E can swipe to up, down and left
 
 Now adding all of those gestures + our 9 taps we have 73 virtual keys without counting to hold.
+
+## Custom gestures
+
+We have 73 default swipe gestures as 73 keys in our keymap, but you could want some more complex and longer gestures, for that there is the custom gestures.  
+They will not go in the keymap swipes, but externally, like zmk combos but without needing to reference in the keys, the custom gestures work in any layer.
+
+```c
+#include "../include/thumby.h"
+
+/ {
+    gestures: gestures {
+        compatible = "thumby,virtual-keymap-gestures";
+        bootloader {
+            path = <
+                TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY
+                RIGHT_KEY BOTTOM_RIGHT_KEY BOTTOM_KEY
+                BOTTOM_LEFT_KEY LEFT_KEY TOP_LEFT_KEY
+            >;
+            bindings = <&bootloader>;
+        };
+        base_layer {
+            path = <TOP_KEY CENTER_KEY TOP_KEY>;
+            bindings = <&to 0>;
+        };
+        number_layer {
+            path = <BOTTOM_KEY CENTER_KEY BOTTOM_KEY>;
+            bindings = <&to 1>;
+        };
+    };
+
+    keymap {
+...
+```
+
+
+## Input modes
+
+Swiping gestures are nice, but sometimes we need the good old regular key presses like for mouse emulation in the keys, for that cases we can enable the regular (direct) mode pointing the layer that will behave like that in the thumby.overlay file, so that the pointed layer you map the 4 keys the way you want.  
+In the direct mode none of the gestures will work, not even the custom ones, so don't forget to create a way out!
+
+```c
+// --- thumby.overlay ---
+...
+    kscan0: kscan {
+        compatible = "thumby,kscan-gesture";
+
+        transition-debounce-ms = <30>;
+        gesture-hold-timeout-ms = <200>;
+        scan-interval-ms = <2>;
+        direct-layers = <3 4>;
+...
+
+// --- thumby-keymap ---
+...
+    keymap {
+        compatible = "zmk,keymap";
+        #include "thumby-virtual-keymap.dtsi"
+
+        mouse_layer {
+            display-name = "Base";
+            bindings = <
+                  &kp LEFT  /* top left */
+                  &kp RIGHT /* top right */
+                  &kp DOWN  /* bottom left */
+                  &kp UP    /* bottom right */
+              >;
+        };
+...
+```
+```
+
+```
