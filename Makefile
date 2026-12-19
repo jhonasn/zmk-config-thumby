@@ -48,3 +48,9 @@ back:
 	mv ~/Projects/zmk/zephyr/ ~/Projects/zmk-config-thumby/
 	mv ~/Projects/zmk/zmk/ ~/Projects/zmk-config-thumby/
 	mv ~/Projects/zmk/zmk-unicode/ ~/Projects/zmk-config-thumby/
+
+install:
+	curl -LsSf https://astral.sh/uv/install.sh | sh && \
+	uv tool install zmk && \
+	uv tool update-shell && \
+	uv pip install -r zephyr/scripts/requirements.txt

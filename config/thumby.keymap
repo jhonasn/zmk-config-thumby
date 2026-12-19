@@ -80,14 +80,44 @@
             #binding-cells = <1>;
             bindings =
                 <&macro_param_1to2>,
-                <&bt BT_DISC 0>;
+                <&bt BT_DISC 0>,
+                <&to 0>;
         };
         bt_select: bt_select {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
             bindings =
-                <&macro_param_1to2>,
-                <&bt BT_SEL 0>;
+              <&macro_param_1to2>,
+              <&bt BT_SEL 0>,
+              <&to 0>;
+        };
+        bt_next: bt_next {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&bt BT_NXT>,
+                <&to 0>;
+        };
+        bt_previous: bt_previous {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&bt BT_PRV>,
+                <&to 0>;
+        };
+        bt_clear: bt_clear {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&bt BT_CLR>,
+                <&to 0>;
+        };
+        bt_clear_all: bt_clear_all {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&bt BT_CLR_ALL>,
+                <&to 0>;
         };
         mt_o_tilde: mod_tap_o_tilde {
             compatible = "zmk,behavior-hold-tap";

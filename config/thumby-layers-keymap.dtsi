@@ -270,13 +270,13 @@ bluetooth_layer {
     bindings = <
           /* Taps */
           &mt_bt_profile 0 0  /* top left */
-          &bt BT_CLR          /* top */
+          &bt_clear           /* top */
           &mt_bt_profile 1 1  /* top right */
-          &trans              /* left */
+          &bt_previous        /* left */
           &mt_bt_profile 4 4  /* center */ /* 5 slots by default */
-          &trans              /* right */
+          &bt_next            /* right */
           &mt_bt_profile 2 2  /* bottom left */
-          &bt BT_CLR_ALL      /* bottom */
+          &bt_clear_all       /* bottom */
           &mt_bt_profile 3 3  /* bottom right */
     >;
 };
