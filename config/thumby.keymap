@@ -9,6 +9,16 @@
 #include "../include/thumby-keys.h"
 #include "thumby-unicode.dtsi"
 
+#define SWIPE_TAP_DELAY 300
+#define MOUSE_TAP_DELAY 250
+#define MOVE_UP_LEFT   (MOVE_X(-600) | MOVE_Y(-600))
+#define MOVE_UP_RIGHT  (MOVE_X(600)  | MOVE_Y(-600))
+#define MOVE_DOWN_LEFT (MOVE_X(-600) | MOVE_Y(600))
+#define MOVE_DOWN_RIGHT (MOVE_X(600) | MOVE_Y(600))
+
+#define T6 &trans &trans &trans &trans &trans &trans
+#define T8 T6 &trans &trans
+#define T9 T8 &trans
 
 
 &uc {
@@ -19,14 +29,6 @@
 / {
     gestures: gestures {
         compatible = "thumby,custom-gestures";
-        bootloader {
-            path = <
-                TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY
-                RIGHT_KEY BOTTOM_RIGHT_KEY BOTTOM_KEY
-                BOTTOM_LEFT_KEY LEFT_KEY TOP_LEFT_KEY
-            >;
-            bindings = <&bootloader>;
-        };
         base_layer {
             path = <TOP_KEY CENTER_KEY TOP_KEY>;
             bindings = <&to 0>;
@@ -67,6 +69,22 @@
             path = <BOTTOM_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY>;
             bindings = <&sk LALT>;
         };
+        bootloader {
+            path = <
+              TOP_RIGHT_KEY TOP_KEY TOP_LEFT_KEY
+              LEFT_KEY BOTTOM_LEFT_KEY BOTTOM_KEY
+              BOTTOM_RIGHT_KEY
+            >;
+            bindings = <&bootloader>;
+        };
+        reset {
+            path = <
+              TOP_LEFT_KEY TOP_KEY TOP_RIGHT_KEY
+              RIGHT_KEY BOTTOM_RIGHT_KEY BOTTOM_KEY
+              BOTTOM_LEFT_KEY
+            >;
+            bindings = <&sys_reset>;
+        };
     };
 
     behaviors {
@@ -80,8 +98,7 @@
             #binding-cells = <1>;
             bindings =
                 <&macro_param_1to2>,
-                <&bt BT_DISC 0>,
-                <&to 0>;
+                <&bt BT_DISC 0>;
         };
         bt_select: bt_select {
             compatible = "zmk,behavior-macro-one-param";
@@ -109,101 +126,135 @@
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
-                <&bt BT_CLR>,
-                <&to 0>;
+                <&bt BT_CLR>;
         };
         bt_clear_all: bt_clear_all {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
-                <&bt BT_CLR_ALL>,
-                <&to 0>;
+                <&bt BT_CLR_ALL>;
         };
         mt_o_tilde: mod_tap_o_tilde {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&o_tilde>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             flavor = "balanced";
         };
         mt_bt_profile: mod_tap_bluetooth_profile {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&bt_disconnect>, <&bt_select>;
         };
         td_left: tap_dance_left {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp J>, <&kp LEFT>;
         };
         td_right: tap_dance_right {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp B>, <&kp RIGHT>;
         };
         td_up: tap_dance_up {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp W>, <&kp UP>;
         };
         td_down: tap_dance_down {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&mt N0 K>, <&kp DOWN>;
         };
         td_under_delete: tap_dance_delete {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp UNDERSCORE>, <&kp DELETE>;
         };
         td_o_tab: tap_dance_tab {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&mt_o_tilde LC(V) 0>, <&kp TAB>;
         };
         td_ampersand_esc: tap_dance_escape {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&mt LC(C) AMPERSAND>, <&kp ESCAPE>;
         };
         td_x_home: tap_dance_home {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp X>, <&kp HOME>;
         };
         td_z_end: tap_dance_end {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp Z>, <&kp END>;
         };
         td_f_page_up: tap_dance_page_up {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp F>, <&kp PAGE_UP>;
         };
         td_q_page_down: tap_dance_page_down {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <SWIPE_TAP_DELAY>;
             bindings = <&kp Q>, <&kp PAGE_DOWN>;
         };
-        td_base_layer: tap_dance_base_layer {
+        td_mouse_up_left: tap_dance_mouse_up_left {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&mkp MCLK>, <&to 0>;
+            tapping-term-ms = <MOUSE_TAP_DELAY>;
+            bindings = <&mmv MOVE_UP_LEFT>, <&mkp LCLK>;
+        };
+        td_mouse_up: tap_dance_mouse_up {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <MOUSE_TAP_DELAY>;
+            bindings = <&mmv MOVE_UP>, <&mkp MCLK>;
+        };
+        td_mouse_up_right: tap_dance_mouse_up_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <MOUSE_TAP_DELAY>;
+            bindings = <&mmv MOVE_UP_RIGHT>, <&mkp RCLK>;
+        };
+        td_mouse_down_left: tap_dance_mouse_down_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <MOUSE_TAP_DELAY>;
+            bindings = <&mmv MOVE_DOWN_LEFT>, <&msc SCRL_DOWN>;
+        };
+        td_mouse_down_right: tap_dance_mouse_down_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <MOUSE_TAP_DELAY>;
+            bindings = <&mmv MOVE_DOWN_RIGHT>, <&msc SCRL_UP>;
+        };
+        td_mouse_left: tap_dance_mouse_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <MOUSE_TAP_DELAY>;
+            bindings = <&mmv MOVE_LEFT>, <&msc SCRL_LEFT>;
+        };
+        td_mouse_right: tap_dance_mouse_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <MOUSE_TAP_DELAY>;
+            bindings = <&mmv MOVE_RIGHT>, <&msc SCRL_RIGHT>;
         };
     };
 
@@ -212,7 +263,7 @@
         combo_mouse_up {
             timeout-ms = <50>;
             key-positions = <0 1>;
-            bindings = <&mmv MOVE_UP>;
+            bindings = <&td_mouse_up>;
         };
         combo_mouse_down {
             timeout-ms = <50>;
@@ -222,17 +273,17 @@
         combo_mouse_left {
             timeout-ms = <50>;
             key-positions = <0 2>;
-            bindings = <&mmv MOVE_LEFT>;
+            bindings = <&td_mouse_left>;
         };
         combo_mouse_right {
             timeout-ms = <50>;
             key-positions = <1 3>;
-            bindings = <&mmv MOVE_RIGHT>;
+            bindings = <&td_mouse_right>;
         };
-        combo_mouse_middle_click {
+        combo_base_layer {
             timeout-ms = <50>;
             key-positions = <0 1 2 3>;
-            bindings = <&td_base_layer>;
+            bindings = <&to 0>;
         };
     };
 
@@ -244,12 +295,10 @@
             display-name = "Base";
             bindings = <
                   /* Taps */
-                  &mkp LCLK       /* top left */
-                  &mkp RCLK       /* top right */
-                  &msc SCRL_DOWN  /* bottom left */
-                  &msc SCRL_UP    /* bottom right */
-                  /* &msc SCRL_LEFT */
-                  /* &msc SCRL_RIGHT */
+                  &td_mouse_up_left     /* top left */
+                  &td_mouse_up_right    /* top right */
+                  &td_mouse_down_left   /* bottom left */
+                  &td_mouse_down_right  /* bottom right */
               >;
         };
 

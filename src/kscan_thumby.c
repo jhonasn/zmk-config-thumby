@@ -76,6 +76,7 @@ struct kscan_thumby_data {
     struct k_work_delayable hold_work;
     enum scanner_mode mode;
     bool direct_pending;
+    bool ignore_until_release;
 };
 
 #define PATH_ENTRY(node, prop, idx) \
@@ -376,7 +377,9 @@ static void finish_gesture(struct kscan_thumby_data *data) {
 
 static void scan_handler(struct k_work *work) {
     struct k_work_delayable *dwork = k_work_delayable_from_work(work);
-    struct kscan_thumby_data *data = CONTAINER_OF(dwork, struct kscan_thumby_data, scan_work);
+    struct kscan_thumby_data *data = CONTAINER_OF(
+      dwork, struct kscan_thumby_data, scan_work
+    );
     const struct kscan_thumby_config *cfg = data->dev->config;
     if (!data->enabled || !data->callback) {
         return;
@@ -387,6 +390,9 @@ static void scan_handler(struct k_work *work) {
         k_work_cancel_delayable(&data->hold_work);
         if (data->mode == SCANNER_DIRECT) {
             release_direct_keys(data);
+            if (new_mode == SCANNER_GESTURE) {
+                data->ignore_until_release = true;
+            }
         } else {
             release_output(data);
             reset_path(data);
@@ -417,6 +423,18 @@ static void scan_handler(struct k_work *work) {
         return;
     }
     data->raw_mask = mask;
+    if (data->ignore_until_release) {
+        if (mask == 0) {
+            data->ignore_until_release = false;
+        }
+        if (data->enabled) {
+            k_work_reschedule(
+                &data->scan_work,
+                K_MSEC(cfg->scan_interval_ms)
+            );
+        }
+        return;
+    }
     if (data->mode == SCANNER_DIRECT) {
         if (mask == data->stable_mask) {
             k_work_cancel_delayable(&data->transition_work);

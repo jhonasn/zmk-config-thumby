@@ -101,28 +101,11 @@ num_layer {
           &mt F8 N8   /* bottom */
           &mt F9 N9   /* bottom right */
           /* Top-left */
-          &trans      /* right */
-          &trans      /* right long */
-          &trans      /* down */
-          &trans      /* down long */
-          &trans      /* down right */
-          &trans      /* down right long */
+          T6
           /* Top */
-          &trans      /* left */
-          &trans      /* right */
-          &trans      /* down */
-          &trans      /* down long */
-          &trans      /* down left */
-          &trans      /* down left long */
-          &trans      /* down right */
-          &trans      /* down right long */
+          T8
           /* Top-right */
-          &trans      /* left */
-          &trans      /* left long */
-          &trans      /* down */
-          &trans      /* down long */
-          &trans      /* down left */
-          &trans      /* down left long */
+          T6
           /* Left */
           &trans      /* up */
           &mt F10 N0  /* down */
@@ -150,29 +133,6 @@ num_layer {
           &trans      /* up left long */
           &trans      /* down left */
           &trans      /* down left long */
-          /* Bottom-left */
-          &trans      /* up */
-          &trans      /* up long */
-          &trans      /* right */
-          &trans      /* right long */
-          &trans      /* up right */
-          &trans      /* up right long */
-          /* Bottom */
-          &trans      /* up */
-          &trans      /* up long */
-          &trans      /* left */
-          &trans      /* right */
-          &trans      /* up left */
-          &trans      /* up left long */
-          &trans      /* up right */
-          &trans      /* up right long */
-          /* Bottom-right */
-          &trans      /* up */
-          &trans      /* up long */
-          &trans      /* left */
-          &trans      /* left long */
-          &trans      /* up left */
-          &trans      /* up left long */
     >;
 };
 
@@ -190,37 +150,13 @@ nav_layer {
           &kp DOWN        /* bottom */
           &kp K_FORWARD   /* bottom right */
           /* Top-left */
-          &trans      /* right */
-          &trans      /* right long */
-          &trans      /* down */
-          &trans      /* down long */
-          &trans      /* down right */
-          &trans      /* down right long */
+          T6
           /* Top */
-          &trans      /* left */
-          &trans      /* right */
-          &trans      /* down */
-          &trans      /* down long */
-          &trans      /* down left */
-          &trans      /* down left long */
-          &trans      /* down right */
-          &trans      /* down right long */
+          T8
           /* Top-right */
-          &trans      /* left */
-          &trans      /* left long */
-          &trans      /* down */
-          &trans      /* down long */
-          &trans      /* down left */
-          &trans      /* down left long */
+          T6
           /* Left */
-          &trans      /* up */
-          &trans      /* down */
-          &trans      /* right */
-          &trans      /* right long */
-          &trans      /* up right */
-          &trans      /* up right long */
-          &trans      /* down right */
-          &trans      /* down right long */
+          T8
           /* Center */
           &trans      /* up */
           &trans      /* up right */
@@ -230,38 +166,6 @@ nav_layer {
           &trans      /* down left */
           &kp C_FF    /* left */
           &trans      /* up left */
-          /* Right */
-          &trans      /* up */
-          &trans      /* down */
-          &trans      /* left */
-          &trans      /* left long */
-          &trans      /* up left */
-          &trans      /* up left long */
-          &trans      /* down left */
-          &trans      /* down left long */
-          /* Bottom-left */
-          &trans      /* up */
-          &trans      /* up long */
-          &trans      /* right */
-          &trans      /* right long */
-          &trans      /* up right */
-          &trans      /* up right long */
-          /* Bottom */
-          &trans      /* up */
-          &trans      /* up long */
-          &trans      /* left */
-          &trans      /* right */
-          &trans      /* up left */
-          &trans      /* up left long */
-          &trans      /* up right */
-          &trans      /* up right long */
-          /* Bottom-right */
-          &trans      /* up */
-          &trans      /* up long */
-          &trans      /* left */
-          &trans      /* left long */
-          &trans      /* up left */
-          &trans      /* up left long */
     >;
 };
 
