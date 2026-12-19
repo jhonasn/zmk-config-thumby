@@ -38,8 +38,7 @@
         transition-debounce-ms = <30>;
         gesture-hold-timeout-ms = <200>;
         scan-interval-ms = <2>;
-        direct-layers = <4>;
-        /* direct-layers = <3 4>; */
+        direct-layers = <4 5>;
 
         input-gpios
             = <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>

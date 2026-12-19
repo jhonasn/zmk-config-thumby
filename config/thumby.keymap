@@ -49,6 +49,10 @@
             path = <LEFT_KEY CENTER_KEY LEFT_KEY>;
             bindings = <&to 4>;
         };
+        blender_layer {
+            path = <BOTTOM_LEFT_KEY BOTTOM_KEY BOTTOM_LEFT_KEY>;
+            bindings = <&to 5>;
+        };
         caps_toggle {
             path = <RIGHT_KEY TOP_RIGHT_KEY RIGHT_KEY BOTTOM_RIGHT_KEY>;
             bindings = <&kt LSHIFT>;
@@ -122,17 +126,12 @@
                 <&bt BT_PRV>,
                 <&to 0>;
         };
-        bt_clear: bt_clear {
+        blender_space: blender_space {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
-                <&bt BT_CLR>;
-        };
-        bt_clear_all: bt_clear_all {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings =
-                <&bt BT_CLR_ALL>;
+                <&kp SPACE>,
+                <&to 0>;
         };
         mt_o_tilde: mod_tap_o_tilde {
             compatible = "zmk,behavior-hold-tap";
@@ -263,44 +262,61 @@
         combo_mouse_up {
             timeout-ms = <50>;
             key-positions = <0 1>;
+            layers = <4>;
             bindings = <&td_mouse_up>;
         };
         combo_mouse_down {
             timeout-ms = <50>;
             key-positions = <2 3>;
+            layers = <4>;
             bindings = <&mmv MOVE_DOWN>;
         };
         combo_mouse_left {
             timeout-ms = <50>;
             key-positions = <0 2>;
+            layers = <4>;
             bindings = <&td_mouse_left>;
         };
         combo_mouse_right {
             timeout-ms = <50>;
             key-positions = <1 3>;
+            layers = <4>;
             bindings = <&td_mouse_right>;
         };
         combo_base_layer {
             timeout-ms = <50>;
             key-positions = <0 1 2 3>;
+            layers = <4 5>;
             bindings = <&to 0>;
+        };
+        combo_blender_left_undo {
+            timeout-ms = <50>;
+            key-positions = <0 2>;
+            layers = <5>;
+            bindings = <&kp LC(Z)>;
+        };
+        combo_blender_right_redo {
+            timeout-ms = <50>;
+            key-positions = <1 3>;
+            layers = <5>;
+            bindings = <&kp LC(LS(Z))>;
+        };
+        combo_blender_up_space {
+            timeout-ms = <50>;
+            key-positions = <0 1>;
+            layers = <5>;
+            bindings = <&blender_space>;
+        };
+        combo_blender_down_enter {
+            timeout-ms = <50>;
+            key-positions = <2 3>;
+            layers = <5>;
+            bindings = <&kp ENTER>;
         };
     };
 
     keymap {
         compatible = "zmk,keymap";
         #include "thumby-layers-keymap.dtsi"
-
-        mouse_layer {
-            display-name = "Base";
-            bindings = <
-                  /* Taps */
-                  &td_mouse_up_left     /* top left */
-                  &td_mouse_up_right    /* top right */
-                  &td_mouse_down_left   /* bottom left */
-                  &td_mouse_down_right  /* bottom right */
-              >;
-        };
-
     };
 };
