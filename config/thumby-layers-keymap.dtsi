@@ -200,9 +200,9 @@ blender_layer {
     display-name = "Blender";
     bindings = <
           /* Taps */
-          &kp LCTRL   /* top left */
+          &kp LSHIFT  /* top left */
           &kp LALT    /* top right */
-          &kp LSHIFT  /* bottom left */
+          &kp LCTRL   /* bottom left */
           &kp TAB     /* bottom right */
       >;
 };
